@@ -1,12 +1,14 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Ayuda · Libreta de Clase y Portafolio de ANEP</title>
+<title>Ayuda · Libreta de Clase</title>
 <style>
 :root{--bg:#f3f5f9;--paper:#fff;--ink:#1b2333;--muted:#5d6880;--line:#d9dfea;--accent:#2a4ea8;--info-soft:#e8e4f8;--warn-soft:#f8ecc9}
 @media (prefers-color-scheme:dark){:root{--bg:#11151e;--paper:#181e2a;--ink:#e6eaf3;--muted:#9aa5bd;--line:#2c3447;--accent:#8fb0ff;--info-soft:#2b2550;--warn-soft:#3a2f12}}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,sans-serif}
 main{max-width:780px;margin:24px auto;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:26px 30px}
-h1{margin:0 0 4px;font-size:1.6rem}h2{font-size:1.15rem;margin:26px 0 6px}a{color:var(--accent)}
+h1{margin:0 0 4px;font-size:1.6rem}h2{font-size:1.15rem;margin:30px 0 6px;padding-top:12px;border-top:1px solid var(--line)}h3{font-size:1.02rem;margin:18px 0 4px}a{color:var(--accent)}
+nav.indice{background:var(--info-soft);border-radius:10px;padding:10px 16px;margin:14px 0}nav.indice ol{margin:4px 0;padding-left:20px;columns:2;column-gap:28px}nav.indice li{margin:2px 0;break-inside:avoid}
+@media (max-width:600px){nav.indice ol{columns:1}}
 .bm{display:inline-block;margin:10px 0;padding:10px 18px;background:#2a4ea8;color:#fff;border-radius:8px;text-decoration:none;font-weight:700;cursor:grab}
 .nota{background:var(--warn-soft);border-radius:8px;padding:10px 14px}
 li{margin:4px 0}code{background:var(--info-soft);padding:1px 5px;border-radius:4px}small,.muted{color:var(--muted)}
@@ -14,17 +16,99 @@ table{border-collapse:collapse;width:100%;font-size:.95rem}th,td{border:1px soli
 @media (max-width:600px){main{margin:0;border:0;border-radius:0;padding:18px 16px}}
 </style></head><body><main>
 <p class="muted" style="margin:0 0 6px"><a href="./">← Volver a la Libreta</a></p>
-<h1>📒 Migrar la Libreta al Portafolio de ANEP</h1>
-<p class="muted">Un marcador del navegador que completa en ANEP lo que copiás en la <a href="./">Libreta de Clase</a> con el botón <b>⇪ Migrar a ANEP</b>: lista de presentes, calificaciones con su tipo de evaluación, juicios y cierre de promedios.</p>
+<h1>📒 Ayuda de la Libreta de Clase</h1>
+<p class="muted">La <a href="./">Libreta de Clase</a> registra la asistencia, las notas, la conducta y el tema de cada clase, y lo guarda en tu planilla de Google Sheets. Con un marcador del navegador, además, pasa datos con el Portafolio Docente de ANEP en los dos sentidos.</p>
+<nav class="indice" aria-label="Contenido"><b>Contenido</b><ol>
+<li><a href="#video">Video tutorial</a></li>
+<li><a href="#clase">Clase del día</a></li>
+<li><a href="#resumen">Resumen del grupo</a></li>
+<li><a href="#calificaciones">Calificaciones</a></li>
+<li><a href="#desarrollo">Desarrollo</a></li>
+<li><a href="#bibliografia">Bibliografía</a></li>
+<li><a href="#config">Estudiantes y columnas</a></li>
+<li><a href="#marcador">ANEP: instalar el marcador</a></li>
+<li><a href="#traer">ANEP: traer faltas y desarrollo</a></li>
+<li><a href="#llevar">ANEP: llevar datos al Portafolio</a></li>
+<li><a href="#nombres">Cómo empareja los nombres</a></li>
+<li><a href="#privacidad">Privacidad</a></li>
+</ol></nav>
 
-<h2>Video tutorial (2 minutos y medio)</h2>
+<h2 id="video">Video tutorial (2 minutos y medio)</h2>
 <video controls preload="metadata" poster="tutorial-portada.jpg" style="width:100%;border-radius:10px;border:1px solid var(--line);background:#000">
   <source src="tutorial-libreta.mp4" type="video/mp4">
   Tu navegador no puede mostrar el video: <a href="tutorial-libreta.mp4">descargalo acá</a>.
 </video>
 <p class="muted" style="margin-top:6px">Recorre toda la libreta: armar el grupo, Google Sheets, la clase del día, la carga por voz, el resumen, el límite de faltas, los estilos, el juicio automático por nivel de avance, el desarrollo de las clases y el pase de datos con ANEP en los dos sentidos. <a href="tutorial-libreta.mp4" download>Descargar el video</a> · <a href="guion-narracion-tutorial.txt" download>guion de narración con tiempos</a>. Usa un grupo de ejemplo con nombres inventados.</p>
+<p class="nota">El video es de mediados de noviembre. Todavía no muestra las pestañas <b>Calificaciones</b> y <b>Bibliografía</b>, las tarjetas e imágenes del <b>Desarrollo</b>, los colores por mes ni el nuevo orden del Resumen: todo eso se explica en esta página.</p>
 
-<h2>1. Instalar el marcador (una sola vez)</h2>
+<h2 id="clase">Clase del día</h2>
+<ul>
+<li><b>Elegir la clase:</b> con el calendario, el botón <b>Hoy</b> o las flechas <b>‹ ›</b> (clase anterior y siguiente). Debajo están todas las clases registradas, <b>agrupadas por mes</b> y en varias filas; cada mes tiene su color y la clase abierta se ve resaltada.</li>
+<li><b>Crear la clase:</b> si la fecha no tiene registro, tocá <b>Crear clase del …</b>. Cada clase tiene su cantidad de horas (el grupo trae un valor por defecto).</li>
+<li><b>Marcar:</b> presente <code>P</code>, ausente <code>A</code>, tarde <code>T</code>, justificada <code>J</code> (<code>A2</code> o <code>J2</code>: faltó 2 horas); actividad ✓ ½ ✗; nota de 1 a 10 (verde si es 5 o más); conducta MB, B, R o M; y una observación.</li>
+<li><b>Atajos:</b> en asistencia, las teclas P, A, T o J marcan y pasan solas al estudiante siguiente.</li>
+<li><b>Tema de la clase:</b> con negrita, listas y enlaces. El botón 🎤 dicta el texto; <b>🎤 Cargar por voz</b> marca la planilla diciendo el nombre y lo que hay que poner.</li>
+<li><b>Columnas de un solo día:</b> abajo de la tabla, <b>+ Escrito</b>, <b>+ Oral</b> u otra con el nombre que quieras.</li>
+<li>Tocar un nombre abre la <b>ficha del estudiante</b>, con todo su historial (se cierra con <code>Esc</code>).</li>
+</ul>
+
+<h2 id="resumen">Resumen del grupo</h2>
+<ul>
+<li><b>Datos clave arriba:</b> asistencia media, estudiantes con alerta de faltas, promedio del grupo y cuántos tienen 5 o más.</li>
+<li><b>Buscar, filtrar y ordenar:</b> por nombre, «Con alerta de faltas», «Promedio bajo», o de más a menos faltas, asistencia o promedio.</li>
+<li><b>Tres vistas:</b> <b>Resumen</b> (asistencia, faltas fictas y promedio), <b>Con detalle</b> (injustificadas, justificadas, tardes, entregas y conducta) y <b>Día por día</b> (una columna por fecha; tocar la fecha abre esa clase).</li>
+<li><b>Faltas fictas</b> = horas injustificadas + justificadas ÷ 2 + tardes ÷ 2. La barra se pone ámbar cerca del límite y roja al pasarlo; el límite (porcentaje y horas) se ajusta en <b>Horas y límite de faltas fictas</b>. <b>¿Cómo se calcula?</b> lo explica en la misma pantalla.</li>
+<li><b>Botones:</b> en el recuadro <b>ANEP</b>, <b>Traer</b> y <b>Migrar</b> (ver más abajo); en <b>Archivo</b>, <b>Imprimir</b> y <b>Excel</b>.</li>
+</ul>
+
+<h2 id="calificaciones">Calificaciones</h2>
+<p>Las notas son las mismas que cargás en «Clase del día»: acá se ven y se editan todas juntas. Tiene tres vistas:</p>
+<h3>Notas</h3>
+<ul>
+<li>Elegí el período: <b>Todo el año</b>, <b>Mar-Abr</b>, <b>May-Jun-Jul</b>, <b>Ago-Set</b> u <b>Oct-Nov</b> (diciembre cuenta en Oct-Nov). Aparece cada evaluación como una columna, con su fecha (del color del mes) y su nombre.</li>
+<li>Escribí la nota en el casillero: se guarda en esa clase. <b>Enter</b> baja al estudiante siguiente; un valor fuera de 1 a 10 queda en rojo y no se guarda.</li>
+<li><b>Nueva evaluación</b> agrega, por ejemplo, un «Escrito» a la clase que elijas.</li>
+<li>Al costado, el promedio del estudiante en ese período, que se actualiza mientras escribís.</li>
+</ul>
+<h3>Por bimestre</h3>
+<ul>
+<li>El promedio de cada estudiante en cada período de ANEP y la <b>nota final del año</b>. El número grande es la calificación entera que pide ANEP; el chico, el promedio exacto. Abajo, el promedio del grupo.</li>
+<li>Cada promedio lleva su <b>nivel de avance</b>: 9 y 10 Destacado, 7 y 8 Significativo, 5 y 6 Moderado, 3 y 4 Escaso, 1 y 2 Mínimo.</li>
+<li>Los tipos de evaluación pesan según <b>Estudiantes y columnas → Ponderación de notas</b>. La nota final es el promedio ponderado de todas las notas del año.</li>
+</ul>
+<h3>Cierre</h3>
+<ul>
+<li>En <b>Qué cerrás</b> elegí un bimestre o la <b>Nota final del año</b>. La tabla muestra promedio, calificación, nivel de avance y juicio.</li>
+<li>El juicio se escribe solo según el nivel de avance (en gris mientras sea automático). Si lo cambiás, queda tu texto, guardado aparte para cada período; <b>↺ Automático</b> lo devuelve al del nivel.</li>
+<li><b>Copiar el cierre … para ANEP</b> arma el paquete; después abrís <b>Cerrar promedios</b> en ANEP, desplegás la columna de ese período y tocás el marcador.</li>
+</ul>
+
+<h2 id="desarrollo">Desarrollo</h2>
+<ul>
+<li>Todas las clases en <b>tarjetas, una debajo de otra</b> y en orden, con la fecha (del color del mes), las horas y el tema. <b>Abrir la clase</b> lleva a «Clase del día».</li>
+<li><b>Agregar imagen</b> suma fotos o capturas a una clase (una o varias a la vez). Se achican solas; tocar una la abre en grande y la ✕ la quita.</li>
+<li class="nota" style="list-style:none;margin-left:-20px">Las imágenes se guardan <b>solo en este navegador</b>: no se suben a Google Sheets (una celda no admite archivos de ese tamaño), así que no aparecen en otra computadora ni si borrás los datos del navegador. Los temas sí van a la planilla.</li>
+<li><b>Traer de ANEP</b> trae el desarrollo del Portafolio en un rango de fechas (ver <a href="#traer">más abajo</a>).</li>
+<li><b>Imprimir</b> saca todas las tarjetas con sus imágenes.</li>
+</ul>
+
+<h2 id="bibliografia">Bibliografía</h2>
+<ul>
+<li>Cada grupo tiene dos listas: <b>Documentación del curso</b> (programa, planificación, normativa, circulares, rúbricas, material de clase) y <b>Bibliografía</b> (libros, capítulos, artículos, sitios web, videos, documentos oficiales, software).</li>
+<li><b>Agregar</b> pide tipo, título, autor, año, editorial o sitio, un enlace (sirve uno de Google Drive) y para qué se usa. Los archivos no se suben: guardalos en Drive y pegá el enlace.</li>
+<li>Cada referencia se arma en <b>APA 7</b>: sin autor va primero el título; sin año queda «(s.f.)». <b>Copiar APA</b> copia una y <b>Copiar toda en APA 7</b>, la lista ordenada; al pegar en Word o Google Docs se mantienen las cursivas.</li>
+<li><b>Traer de</b> copia lo cargado en otro grupo (salta lo repetido). Se guarda en el grupo, en Google Sheets; si el grupo se acerca al límite de su celda (unos 49.000 caracteres), la pestaña avisa.</li>
+</ul>
+
+<h2 id="config">Estudiantes y columnas</h2>
+<ul>
+<li><b>Grupo</b>, <b>Estudiantes</b> (de a uno, pegando una lista o desde Excel) y <b>Columnas de la planilla</b>.</li>
+<li><b>Ponderación de notas:</b> cuánto pesa cada tipo de evaluación en el promedio.</li>
+<li><b>Google Sheets:</b> <b>Conectar</b> la planilla donde se guarda todo. <b>Respaldo:</b> <b>Exportar respaldo</b> y <b>Restaurar desde respaldo</b>.</li>
+<li>Arriba a la derecha se elige el estilo: claro, oscuro o cuaderno.</li>
+</ul>
+
+<h2 id="marcador">ANEP: instalar el marcador (una sola vez)</h2>
 <p>Mostrá la barra de marcadores (<code>Ctrl+Shift+B</code>) y <b>arrastrá este botón hasta la barra</b>:</p>
 <p><a class="bm" href="__MARCADOR__" onclick="alert('No se hace clic acá: arrastrá el botón hasta la barra de marcadores.');return false">📒 Migrar desde la Libreta</a></p>
 <small>Funciona en Chrome, Edge y Firefox, en la computadora. Desde esta versión <b>se actualiza solo</b>: cada vez que lo tocás usa la última versión publicada. Si tenías uno anterior, borralo de la barra y arrastrá este (es la última vez).</small>
@@ -36,7 +120,8 @@ table{border-collapse:collapse;width:100%;font-size:.95rem}th,td{border:1px soli
 </ol></details>
 <p class="nota"><b>Importante:</b> el marcador se toca <b>estando en una pantalla de ANEP</b> (Pasaje de Lista, Evaluación grupal, Evaluación individual o Cerrar promedios), no en la Libreta.</p>
 
-<h2>De ANEP a la Libreta: traer faltas y desarrollo</h2>
+<h2 id="traer">ANEP: traer faltas y desarrollo a la Libreta</h2>
+<p>En la Libreta se empieza desde <b>Resumen del grupo → ANEP → Traer</b> (pestaña <b>Traer de ANEP</b>) o desde <b>Desarrollo → Traer de ANEP</b>; ahí están los pasos y un enlace a cada pantalla.</p>
 <ol>
 <li>En el Portafolio abrí <b>«Pasaje de Lista»</b> (faltas de cada día) o <b>Calificaciones → Cerrar promedios</b> (total de faltas fictas), o la pestaña <b>Desarrollo</b> (los temas de las clases).</li>
 <li>Tocá el marcador. En la parte <b>«⬇ De esta pantalla a la Libreta»</b> elegí desde qué fecha y qué días, y tocá <b>Leer faltas</b> (en Cerrar promedios: <b>Leer el total de faltas</b>; en Desarrollo: elegí desde y hasta qué fecha y tocá <b>Leer el desarrollo</b>).</li>
@@ -44,8 +129,9 @@ table{border-collapse:collapse;width:100%;font-size:.95rem}th,td{border:1px soli
 </ol>
 <p class="muted">Solo lee: no cambia nada en ANEP. Lee las faltas que ya están guardadas en el registro de UTU y el desarrollo ya guardado en el Portafolio.</p>
 
-<h2>De la Libreta a ANEP: 1. Copiar en la Libreta</h2>
-<p>En la pestaña <b>Resumen del grupo</b>, tocá <b>⇪ Migrar a ANEP</b> y usá el botón de lo que quieras pasar. Cada botón copia un paquete distinto:</p>
+<h2 id="llevar">ANEP: llevar datos al Portafolio</h2>
+<h3>1. Copiar en la Libreta</h3>
+<p>En <b>Resumen del grupo</b>, en el recuadro <b>ANEP</b>, tocá <b>Migrar</b>: se abre el panel <b>ANEP · Portafolio Docente</b> en la pestaña <b>Llevar a ANEP</b>, con una tarjeta numerada por cada cosa que podés pasar. En <b>Ajustes de conexión</b> se pega el link del grupo en el Portafolio, para abrir cada pantalla desde ahí. Cada botón copia un paquete distinto:</p>
 <table>
 <tr><th>En la Libreta</th><th>Qué lleva</th><th>Dónde se pega</th></tr>
 <tr><td><b>Copiar asistencia</b></td><td>Horas de falta injustificada (A) y justificada (J) de una clase.</td><td>Botón <b>Pasaje de Lista</b> del Portafolio (abre el Registro de inasistencias de UTU), con <b>la misma fecha</b>.</td></tr>
@@ -54,7 +140,7 @@ table{border-collapse:collapse;width:100%;font-size:.95rem}th,td{border:1px soli
 <tr><td><b>Copiar cierre</b></td><td>El promedio redondeado a entero y el juicio conceptual de cada estudiante.</td><td>Calificaciones → <b>Cerrar promedios</b>, con el período a cerrar desplegado. Para cerrar un bimestre (Mar-Abr, May-Jun-Jul, Ago-Set u Oct-Nov), copiá desde la pestaña <b>Calificaciones → Cierre</b> de la Libreta.</td></tr>
 </table>
 
-<h2>De la Libreta a ANEP: 2. Completar en ANEP</h2>
+<h3>2. Completar en ANEP</h3>
 <ol>
 <li>Abrí la pantalla que corresponde y tocá el marcador <b>📒 Migrar desde la Libreta</b>.</li>
 <li>El cuadro muestra qué paquete encontró (si el navegador pregunta, permití leer el portapapeles; si no aparece, pegalo con <code>Ctrl+V</code>).</li>
@@ -63,7 +149,7 @@ table{border-collapse:collapse;width:100%;font-size:.95rem}th,td{border:1px soli
 </ol>
 <p class="nota">El marcador <b>nunca aprieta «Guardar»</b>: lo oficial lo confirmás vos. <b>Deshacer</b> vuelve los casilleros a como estaban. La primera vez que cargues asistencia, después de guardar volvé a abrir esa fecha y verificá que las horas quedaron.</p>
 
-<h2>Cómo empareja los nombres</h2>
+<h2 id="nombres">Cómo empareja los nombres</h2>
 <ul>
 <li>No importan mayúsculas, tildes ni el orden: «Ana Pérez» encuentra a «PÉREZ GÓMEZ, ANA MARÍA».</li>
 <li>Si un nombre coincide con dos estudiantes, no lo completa y lo avisa.</li>
@@ -71,7 +157,7 @@ table{border-collapse:collapse;width:100%;font-size:.95rem}th,td{border:1px soli
 <li>Las llegadas tarde no se migran: el registro de UTU solo lleva horas de falta.</li>
 </ul>
 
-<h2>Privacidad</h2>
+<h2 id="privacidad">Privacidad</h2>
 <p>Todo pasa dentro del navegador: el marcador no envía datos a ningún lado y no guarda nada. No es una herramienta oficial de ANEP ni de UTU; si alguna de esas pantallas cambia, puede dejar de encontrar los casilleros.</p>
 </main>
 <script>
