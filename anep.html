@@ -23,7 +23,7 @@ a{color:var(--teal)}a:hover{color:var(--ink)}
 .side a.on{background:var(--navy);color:#fff}.side a.on span{color:#9fb3c8}
 .side a.sub{padding:4px 12px 6px 40px;font-size:13.5px;color:var(--text)}
 .menu-m{display:none}
-main{min-width:0;padding-bottom:80px}
+main{min-width:0;padding-bottom:max(80px,calc(100vh - 420px))}
 .hero{padding:56px 0 20px}
 .eyebrow{font:500 14px "IBM Plex Mono",monospace;color:var(--teal);letter-spacing:.08em;text-transform:uppercase;margin:0 0 14px}
 h1{font-size:clamp(34px,4.4vw,50px);line-height:1.06;letter-spacing:-.02em;color:var(--ink);margin:0 0 18px;font-weight:700;max-width:16ch}
@@ -199,7 +199,6 @@ document.getElementById("copiarBm").addEventListener("click", function () {
   links.forEach(a => a.addEventListener('click', () => { marcar(a.dataset.sec); fijo = Date.now() + 1200; }));
   const calc = () => { pend = false; if (Date.now() < fijo) return; const lim = 120; let act = null;
     for (const s of secs) if (s.getBoundingClientRect().top <= lim) act = s.id;
-    if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) act = secs[secs.length - 1].id;
     marcar(act); };
   addEventListener('scroll', () => { if (!pend) { pend = true; requestAnimationFrame(calc); } }, { passive: true }); calc();
   document.querySelectorAll('.menu-m a').forEach(a => a.addEventListener('click', () => a.closest('details').open = false));
