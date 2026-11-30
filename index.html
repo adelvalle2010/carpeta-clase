@@ -329,6 +329,32 @@ tr.flash td{animation:flash 1.6s ease-out}
 .cal .migt textarea{width:100%;box-sizing:border-box;resize:vertical;height:3.4em;font:inherit;font-size:.9rem;padding:5px 8px}.cal .migt textarea.auto{color:var(--muted);font-style:italic}
 @media print{.cal .rs-seg,.cal-nueva,.cal-copia{display:none}}
 
+/* ---- Documentación y bibliografía ---- */
+.bib{display:grid;gap:18px}
+.bib-head{display:flex;flex-wrap:wrap;gap:12px 20px;justify-content:space-between;align-items:flex-start}
+.bib-head h2{margin:0 0 2px}.bib-head p{margin:0;font-size:.9rem}
+.bib-sec{display:grid;gap:10px}
+.bib-sec>header{display:flex;flex-wrap:wrap;gap:8px 12px;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:8px}
+.bib-sec h3{margin:0;font-size:1.08rem}.bib-sec h3 .muted{font-weight:400;font-size:.9rem;margin-left:4px}
+.bib-lista{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.bib-it{display:flex;gap:14px;justify-content:space-between;align-items:flex-start;border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--paper)}
+.bib-main{display:grid;gap:3px;min-width:0}
+.bib-tipo{justify-self:start;font-size:.72rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:2px 9px}
+.bib-tit{font-weight:700;font-size:1rem;overflow-wrap:anywhere}.bib-tit a{color:var(--ink)}.bib-tit a:hover{color:var(--accent)}
+.bib-meta{font-size:.86rem;color:var(--muted)}
+.bib-nota{font-size:.88rem}
+.bib-apa{font-family:Georgia,"Times New Roman",serif;font-size:.92rem;line-height:1.5;padding-left:1.6em;text-indent:-1.6em;margin-top:4px;color:var(--ink);overflow-wrap:anywhere}.bib-apa a{color:var(--accent)}
+.bib-acc{display:flex;flex-wrap:wrap;gap:4px;justify-content:flex-end;flex:none}
+.bib-vacio{margin:0;font-size:.9rem}
+.bib-form{display:grid;gap:10px;background:var(--soft);border-radius:12px;padding:14px 16px}
+.bib-form h4{margin:0;font-size:.98rem}
+.bib-campos{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px 14px}
+.bib-c{display:grid;gap:3px;font-size:.82rem;color:var(--muted)}.bib-c .field{color:var(--ink);width:100%;box-sizing:border-box}
+.bib-c.ancho{grid-column:1/-1}
+.bib-ayuda{margin:0;font-size:.84rem}
+@media (max-width:640px){.bib-it{flex-direction:column}.bib-acc{justify-content:flex-start}}
+@media print{.bib-acc,.bib-form{display:none}.bib-it{break-inside:avoid}}
+
 /* ---- Desarrollo ---- */
 .dev{display:grid;gap:16px}
 .dev-head{display:flex;flex-wrap:wrap;gap:12px 20px;justify-content:space-between;align-items:flex-start}
@@ -384,6 +410,7 @@ tr.flash td{animation:flash 1.6s ease-out}
 <svg hidden style="display:none" xmlns="http://www.w3.org/2000/svg">
 <symbol id="i-libreta" viewBox="0 0 24 24"><path d="M6 3h11a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6z"/><path d="M6 3v18M3 7h3M3 12h3M3 17h3M10 8h5M10 12h5"/></symbol>
 <symbol id="i-dia" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M9 15l2 2 4-4"/></symbol>
+<symbol id="i-libro" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2z"/><path d="M4 20a2 2 0 0 0 2 2h13v-4M8 7h7M8 11h5"/></symbol>
 <symbol id="i-calif" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13l2 2 4-4"/></symbol>
 <symbol id="i-resumen" viewBox="0 0 24 24"><path d="M4 20V4M4 20h16M8 16v-5M12 16V8M16 16v-3"/></symbol>
 <symbol id="i-gente" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/></symbol>
@@ -399,7 +426,7 @@ tr.flash td{animation:flash 1.6s ease-out}
 <symbol id="i-luna" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></symbol>
 </svg>
   <header class="top">
-    <div class="brand"><span class="logo"><svg class="ic" aria-hidden="true"><use href="#i-libreta"/></svg></span><h1>Libreta de Clase</h1><small class="ver" title="Versión de la página">v23 · 30/11</small><small id="groupLabel">Cargando…</small></div>
+    <div class="brand"><span class="logo"><svg class="ic" aria-hidden="true"><use href="#i-libreta"/></svg></span><h1>Libreta de Clase</h1><small class="ver" title="Versión de la página">v24 · 30/11</small><small id="groupLabel">Cargando…</small></div>
     <div class="groupbar">
       <select id="groupSel" class="field" aria-label="Grupo"></select>
       <button class="btn" id="newGroupBtn"><svg class="ic" aria-hidden="true"><use href="#i-mas"/></svg>Grupo</button>
@@ -431,6 +458,7 @@ tr.flash td{animation:flash 1.6s ease-out}
     <button class="tab" role="tab" data-tab="resumen" aria-selected="false"><svg class="ic" aria-hidden="true"><use href="#i-resumen"/></svg>Resumen del grupo</button>
     <button class="tab" role="tab" data-tab="calif" aria-selected="false"><svg class="ic" aria-hidden="true"><use href="#i-calif"/></svg>Calificaciones</button>
     <button class="tab" role="tab" data-tab="desarrollo" aria-selected="false"><svg class="ic" aria-hidden="true"><use href="#i-recursos"/></svg>Desarrollo</button>
+    <button class="tab" role="tab" data-tab="biblio" aria-selected="false"><svg class="ic" aria-hidden="true"><use href="#i-libro"/></svg>Bibliografía</button>
     <button class="tab" role="tab" data-tab="config" aria-selected="false"><svg class="ic" aria-hidden="true"><use href="#i-gente"/></svg>Estudiantes y columnas</button>
   </nav>
  
@@ -892,7 +920,7 @@ function render(){
     <button class="btn primary" id="reintentarBtn">${ic("refrescar")}Reintentar</button></div></div>`; return; }
   if (S.loading) { v.innerHTML = `<div class="panel"><div class="empty">Cargando tus datos guardados…</div></div>`; return; }
   if (!g) { v.innerHTML = `<div class="panel"><div class="empty"><h2>Todavía no hay grupos</h2><p>Creá un grupo con <b>+ Grupo</b>. Después cargás la lista de estudiantes pegándola o importando tu planilla de Excel.</p><button class="btn primary" data-act="newgroup">Crear el primer grupo</button>${Store.mode === "sheets" && Store.localTiene() ? `<p style="margin:8px 0 0">La planilla de Google Sheets está vacía, pero este navegador tiene datos guardados.</p><button class="btn" data-act="gsSubir">Copiar a Sheets lo guardado en este navegador</button>` : ""}${S.gsMsg ? `<p class="muted">${esc(S.gsMsg)}</p>` : ""}</div></div>${CAN_SHEETS && Store.mode !== "sheets" ? `<div style="height:18px"></div><div class="banner"><b>¿Ya tenés tus grupos en una planilla de Google Sheets?</b> Conectala acá abajo y aparecen solos. No hace falta crear ningún grupo.</div><div style="height:18px"></div>${viewSheets()}` : ""}`; return; }
-  v.innerHTML = S.tab === "clase" ? viewClase(g) : S.tab === "resumen" ? viewResumen(g) : S.tab === "desarrollo" ? viewDesarrollo(g) : S.tab === "calif" ? viewCalif(g) : viewConfig(g);
+  v.innerHTML = S.tab === "clase" ? viewClase(g) : S.tab === "resumen" ? viewResumen(g) : S.tab === "desarrollo" ? viewDesarrollo(g) : S.tab === "calif" ? viewCalif(g) : S.tab === "biblio" ? viewBiblio(g) : viewConfig(g);
   if (S.tab === "desarrollo") llenarImgsDev(g);
   if (S.tab === "clase") { updateStats(); const d = $(".dates"), b = d && d.querySelector('[aria-pressed="true"]'); if (b) { const m = b.closest(".dates-mes") || b; d.scrollTop = Math.max(0, (b.offsetTop - m.offsetTop > d.clientHeight - 40 ? b.offsetTop : m.offsetTop) - 2); } }
   if (S.tab === "config") pesosPct(g);
@@ -1195,6 +1223,128 @@ document.addEventListener("input", ev => {
 document.addEventListener("keydown", ev => { // Enter en una nota baja al estudiante siguiente (misma evaluación)
   const t = ev.target; if (ev.key !== "Enter" || !t.classList || !t.classList.contains("cal-in")) return; ev.preventDefault();
   const sig = document.querySelector(`.cal-in[data-i="${Number(t.dataset.i) + (ev.shiftKey ? -1 : 1)}"][data-j="${t.dataset.j}"]`); if (sig) { sig.focus(); sig.select(); }
+});
+
+/* ---------- documentación y bibliografía del curso (por grupo) ----------
+   Se guarda en el grupo (g.biblio), en la misma celda de Sheets que el resto del grupo: por eso se avisa cerca del límite. */
+const BIB_SECC = {
+  doc: { titulo: "Documentación del curso", vacio: "Programa oficial, planificación, normativa, rúbricas…", tipos: ["Programa oficial", "Planificación", "Normativa o reglamento", "Circular o comunicado", "Rúbrica o criterios", "Material de clase", "Otro"] },
+  bib: { titulo: "Bibliografía", vacio: "Libros, artículos, sitios web y videos usados en el curso.", tipos: ["Libro", "Capítulo de libro", "Artículo", "Sitio web", "Video", "Documento oficial", "Software o herramienta"] }
+};
+const BIB_FUENTE = { "Libro": "Editorial", "Capítulo de libro": "Libro donde está el capítulo", "Artículo": "Revista o diario", "Sitio web": "Nombre del sitio", "Video": "Plataforma (ej.: YouTube)", "Documento oficial": "Institución que lo publica", "Software o herramienta": "Empresa o comunidad" };
+const LIM_GRUPO = 45000;
+const bibEstado = () => S.bib ||= { form: null, msg: null };
+const normUrl = u => { u = String(u || "").trim(); if (!u) return ""; return /^https?:\/\//i.test(u) ? u : /^[\w-]+(\.[\w-]+)+/.test(u) ? "https://" + u : ""; };
+const dominio = u => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch (e) { return ""; } };
+function apa(x){ // referencia APA 7 (simplificada) en HTML y en texto plano
+  const p = s => /[.?!]$/.test(s) ? s : s + ".";
+  const aut = (x.autor || "").trim(), an = (x.anio || "").trim() || "s.f.", tit = (x.titulo || "").trim(), fu = (x.fuente || "").trim(), url = normUrl(x.url);
+  const marca = x.tipo === "Video" ? " [Video]" : x.tipo === "Software o herramienta" ? " [Software]" : "";
+  const titCurs = !["Artículo", "Capítulo de libro"].includes(x.tipo);
+  const fin = /[.?!]$/.test(tit) && !marca ? "" : ".";
+  const tH = (titCurs ? `<i>${esc(tit)}</i>${marca}` : esc(tit) + marca) + fin, tT = tit + marca + fin;
+  let fH = "", fT = "";
+  if (fu && fu !== aut) {
+    if (x.tipo === "Capítulo de libro") { fH = `En <i>${esc(fu)}</i>.`; fT = `En ${p(fu)}`; }
+    else if (x.tipo === "Artículo") { fH = `<i>${esc(fu)}</i>.`; fT = p(fu); }
+    else { fH = esc(p(fu)); fT = p(fu); }
+  }
+  const h = aut ? `${esc(p(aut))} (${esc(an)}). ${tH} ${fH}` : `${tH} (${esc(an)}). ${fH}`;
+  const t = aut ? `${p(aut)} (${an}). ${tT} ${fT}` : `${tT} (${an}). ${fT}`;
+  return { html: h.trim() + (url ? ` <a href="${esc(url)}" target="_blank" rel="noopener">${esc(url)}</a>` : ""), text: t.trim() + (url ? " " + url : "") };
+}
+const claveApa = x => sinAcentos(apa(x).text).replace(/^[^\p{L}\p{N}]+/u, "");
+const ordenApa = (a, b) => claveApa(a).localeCompare(claveApa(b));
+function viewBibForm(g, st){
+  const f = st.form, x = f.id ? (g.biblio || []).find(y => y.id === f.id) || {} : { tipo: BIB_SECC[f.seccion].tipos[0] }, secc = f.seccion, bib = secc === "bib";
+  const tipo = f.tipo || x.tipo, fuente = bib ? BIB_FUENTE[tipo] || "Editorial o fuente" : "Institución o fuente";
+  const campo = (n, l, v, extra = "") => `<label class="bib-c${n === "titulo" || n === "url" || n === "nota" ? " ancho" : ""}"><span>${l}</span><input class="field" name="${n}" value="${esc(v || "")}" ${extra}></label>`;
+  return `<form class="bib-form" id="bibForm" data-secc="${secc}"${f.id ? ` data-id="${esc(f.id)}"` : ""}>
+    <h4>${f.id ? "Editar" : "Agregar a"} ${esc(BIB_SECC[secc].titulo.toLowerCase())}</h4>
+    <div class="bib-campos">
+      <label class="bib-c"><span>Tipo</span><select class="field" name="tipo" data-bib="tipo">${BIB_SECC[secc].tipos.map(t => `<option${t === tipo ? " selected" : ""}>${esc(t)}</option>`).join("")}</select></label>
+      ${campo("titulo", "Título *", x.titulo, 'required maxlength="250" placeholder="' + (bib ? "Ej.: HTML y CSS: diseño y construcción de sitios web" : "Ej.: Programa de Diseño Web, 9.º EBI") + '"')}
+      ${campo("autor", bib ? "Autor/es o institución" : "Autor o institución", x.autor, 'maxlength="200" placeholder="' + (bib ? "Apellido, N. y Apellido, N." : "Ej.: ANEP – DGETP") + '"')}
+      ${campo("anio", "Año", x.anio, 'maxlength="12" inputmode="numeric" placeholder="2024" style="max-width:7em"')}
+      ${campo("fuente", fuente, x.fuente, 'maxlength="150"')}
+      ${campo("url", "Enlace (opcional)", x.url, 'maxlength="600" inputmode="url" placeholder="https://…  (también un link de Google Drive)"')}
+      ${campo("nota", bib ? "Para qué se usa (opcional)" : "Nota (opcional)", x.nota, 'maxlength="300" placeholder="Ej.: Unidad 3, selectores CSS"')}
+    </div>
+    ${bib ? `<p class="muted bib-ayuda">La referencia en APA 7 se arma sola con estos datos. Si no hay autor, va primero el título; si no hay año, queda (s.f.).</p>` : ""}
+    <div class="row"><button class="btn primary">${f.id ? "Guardar cambios" : "Agregar"}</button><button type="button" class="btn ghost" data-bib-act="cancelar">Cancelar</button></div>
+  </form>`;
+}
+function viewBiblio(g){
+  const st = bibEstado(), items = g.biblio || [], tam = JSON.stringify(g).length, otros = S.grupos.filter(x => x.id !== g.id && (x.biblio || []).length);
+  const seccion = secc => {
+    const lista = items.filter(x => x.seccion === secc), orden = secc === "bib" ? lista.slice().sort(ordenApa) : lista.slice().sort((a, b) => BIB_SECC.doc.tipos.indexOf(a.tipo) - BIB_SECC.doc.tipos.indexOf(b.tipo));
+    const filas = orden.map(x => { const url = normUrl(x.url), r = secc === "bib" ? apa(x) : null;
+      return `<li class="bib-it">
+        <div class="bib-main"><span class="bib-tipo">${esc(x.tipo)}</span>
+          <div class="bib-tit">${url ? `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(x.titulo)} ↗</a>` : esc(x.titulo)}</div>
+          <div class="bib-meta">${[x.autor, x.anio, x.fuente, url && dominio(url)].filter(Boolean).map(esc).join(" · ")}</div>
+          ${x.nota ? `<div class="bib-nota">${esc(x.nota)}</div>` : ""}
+          ${r ? `<div class="bib-apa">${r.html}</div>` : ""}</div>
+        <div class="bib-acc noprint">${r ? `<button class="btn sm ghost" data-bib-act="copiar" data-id="${esc(x.id)}" title="Copiar la referencia en APA 7">Copiar APA</button>` : ""}<button class="btn sm ghost" data-bib-act="editar" data-id="${esc(x.id)}">Editar</button><button class="btn sm ghost" data-bib-act="quitar" data-id="${esc(x.id)}" aria-label="Quitar ${esc(x.titulo)}">Quitar</button></div>
+      </li>`; }).join("");
+    const formAqui = st.form && st.form.seccion === secc;
+    return `<section class="bib-sec" aria-labelledby="bibT-${secc}"><header><h3 id="bibT-${secc}">${BIB_SECC[secc].titulo} <span class="muted">${lista.length}</span></h3>
+      <div class="row noprint">${secc === "bib" && lista.length ? `<button class="btn sm" data-bib-act="copiarTodo">Copiar toda en APA 7</button>` : ""}${formAqui ? "" : `<button class="btn sm primary" data-bib-act="nuevo" data-secc="${secc}">${ic("mas")}Agregar</button>`}</div></header>
+      ${formAqui ? viewBibForm(g, st) : ""}
+      ${lista.length ? `<ul class="bib-lista">${filas}</ul>` : formAqui ? "" : `<p class="muted bib-vacio">Todavía no hay nada. ${BIB_SECC[secc].vacio}</p>`}</section>`;
+  };
+  return `<section class="panel bib">
+    <header class="bib-head"><div><h2>Documentación y bibliografía de ${esc(g.nombre)}</h2>
+      <p class="muted">Lo que usás en este curso, con su enlace. Se guarda en el grupo, junto con el resto de la libreta.</p></div>
+      <div class="row noprint">${otros.length ? `<label class="rs-ord"><span>Traer de</span><select class="field" data-bib="traer"><option value="">otro grupo…</option>${otros.map(x => `<option value="${esc(x.id)}">${esc(x.nombre)} (${x.biblio.length})</option>`).join("")}</select></label>` : ""}<button class="btn" data-act="imprimir">${ic("imprimir")}Imprimir</button></div></header>
+    ${st.msg ? `<p class="migmsg ${st.msg.mal ? "mal" : "ok"}" role="status">${esc(st.msg.txt)}</p>` : ""}
+    ${tam > LIM_GRUPO * 0.8 ? `<p class="migmsg mal">El grupo ocupa ${Math.round(tam / 1000)} mil de los ${Math.round(LIM_GRUPO / 1000)} mil caracteres que entran en su celda de Sheets. Acortá notas o quitá elementos que ya no uses.</p>` : ""}
+    ${seccion("doc")}${seccion("bib")}
+  </section>`;
+}
+async function copiarRico(html, text){ // con formato (cursivas) si el navegador deja; si no, texto plano
+  try { if (window.ClipboardItem) { await navigator.clipboard.write([new ClipboardItem({ "text/html": new Blob([html], { type: "text/html" }), "text/plain": new Blob([text], { type: "text/plain" }) })]); return true; } } catch (e) {}
+  try { await navigator.clipboard.writeText(text); return true; } catch (e) {}
+  const ta = document.createElement("textarea"); ta.value = text; document.body.appendChild(ta); ta.select(); let ok = false; try { ok = document.execCommand("copy"); } catch (e) {} ta.remove(); return ok;
+}
+function guardarBiblio(g, nuevo){ // controla que el grupo siga entrando en su celda de Sheets
+  const antes = g.biblio; g.biblio = nuevo;
+  if (JSON.stringify(g).length > LIM_GRUPO) { g.biblio = antes; return false; }
+  saveGrupoSoon(); return true;
+}
+document.addEventListener("click", async ev => {
+  const t = ev.target.closest("[data-bib-act]"), g = grupo(); if (!t || !g) return;
+  const st = bibEstado(), a = t.dataset.bibAct, x = (g.biblio || []).find(y => y.id === t.dataset.id);
+  if (a === "nuevo") { st.form = { seccion: t.dataset.secc }; st.msg = null; render(); const el = document.querySelector('#bibForm [name="titulo"]'); if (el) el.focus(); return; }
+  if (a === "editar" && x) { st.form = { seccion: x.seccion, id: x.id }; st.msg = null; render(); const el = document.querySelector('#bibForm [name="titulo"]'); if (el) el.focus(); return; }
+  if (a === "cancelar") { st.form = null; render(); return; }
+  if (a === "quitar" && x) { if (!confirm(`¿Quitar «${x.titulo}» de este grupo?`)) return; guardarBiblio(g, g.biblio.filter(y => y.id !== x.id)); st.msg = { txt: `Se quitó «${x.titulo}».` }; render(); return; }
+  if (a === "copiar" && x) { const r = apa(x); toast(await copiarRico(r.html, r.text) ? "Referencia copiada en APA 7" : "El navegador no dejó copiar"); return; }
+  if (a === "copiarTodo") { const l = (g.biblio || []).filter(y => y.seccion === "bib").sort(ordenApa).map(apa);
+    const ok = await copiarRico(l.map(r => `<p style="padding-left:2em;text-indent:-2em">${r.html}</p>`).join(""), l.map(r => r.text).join("\n\n"));
+    toast(ok ? `Bibliografía copiada (${l.length} ${l.length === 1 ? "referencia" : "referencias"}, APA 7)` : "El navegador no dejó copiar"); }
+});
+document.addEventListener("change", ev => {
+  const t = ev.target, g = grupo(); if (!g) return;
+  if (t.dataset.bib === "tipo") { const fm = t.closest("form"), st = bibEstado(); // conservar lo escrito y cambiar la etiqueta de «fuente»
+    const lab = fm.querySelector('[name="fuente"]').closest("label").querySelector("span"); if (st.form.seccion === "bib") lab.textContent = BIB_FUENTE[t.value] || "Editorial o fuente"; return; }
+  if (t.dataset.bib === "traer" && t.value) { const o = S.grupos.find(x => x.id === t.value); if (!o) return;
+    const ya = new Set((g.biblio || []).map(x => sinAcentos(x.seccion + "|" + x.titulo))), nuevos = (o.biblio || []).filter(x => !ya.has(sinAcentos(x.seccion + "|" + x.titulo))).map(x => ({ ...x, id: uid("b") }));
+    const st = bibEstado();
+    st.msg = !nuevos.length ? { txt: `Todo lo de «${o.nombre}» ya está en este grupo.` } : guardarBiblio(g, [...(g.biblio || []), ...nuevos]) ? { txt: `Se agregaron ${nuevos.length} ${nuevos.length === 1 ? "elemento" : "elementos"} de «${o.nombre}».` } : { mal: true, txt: "No entra todo en la celda del grupo en Sheets. Traelos de a poco o acortá las notas." };
+    render(); }
+});
+document.addEventListener("submit", ev => {
+  if (ev.target.id !== "bibForm") return; ev.preventDefault();
+  const g = grupo(), fm = ev.target, st = bibEstado(); if (!g) return;
+  const d = Object.fromEntries([...new FormData(fm)].map(([k, v]) => [k, String(v).replace(/\s+/g, " ").trim()]));
+  if (!d.titulo) return;
+  if (d.url && !normUrl(d.url)) { toast("El enlace no parece una dirección web (tiene que empezar con https://)"); return; }
+  d.url = normUrl(d.url);
+  const id = fm.dataset.id, item = { id: id || uid("b"), seccion: fm.dataset.secc, ...d };
+  const nuevo = id ? (g.biblio || []).map(y => y.id === id ? item : y) : [...(g.biblio || []), item];
+  if (!guardarBiblio(g, nuevo)) { st.msg = { mal: true, txt: "No entra en la celda del grupo en Sheets (49.000 caracteres). Acortá la nota o quitá elementos que ya no uses." }; render(); return; }
+  st.form = null; st.msg = { txt: id ? `Se guardaron los cambios de «${d.titulo}».` : `Se agregó «${d.titulo}».` }; render();
 });
 
 /* ---------- vista: clase del día ---------- */
