@@ -289,6 +289,18 @@ tr.flash td{animation:flash 1.6s ease-out}
 .rs-tab tbody tr[hidden]{display:none}
 @media (max-width:700px){.rs-stats{grid-template-columns:1fr 1fr}.rs-st{padding:10px 12px}.rs-st b{font-size:1.4rem}.rs-tab td.name,.rs-tab th.name{min-width:150px;white-space:normal}.rs-seg{margin-left:0}.rs-search input{width:100%}.rs-search{flex:1 1 100%}.rs-st{border-bottom:1px solid var(--line)}}
 
+/* ---- color por mes (fechas de Clase del día y tarjetas de Desarrollo) ---- */
+:root{--mc-s:70%;--mc-bg:94%;--mc-bd:80%;--mc-tx:27%;--mc-sel:38%;--mc-sel-ink:#fff;--mc-dot:48%}
+:root[data-theme="dark"]{--mc-s:38%;--mc-bg:20%;--mc-bd:36%;--mc-tx:82%;--mc-sel:64%;--mc-sel-ink:#0d1322;--mc-dot:62%}
+@media (prefers-color-scheme: dark){:root:not([data-theme]){--mc-s:38%;--mc-bg:20%;--mc-bd:36%;--mc-tx:82%;--mc-sel:64%;--mc-sel-ink:#0d1322;--mc-dot:62%}}
+.dates-mes .chip{background:hsl(var(--h) var(--mc-s) var(--mc-bg));border-color:hsl(var(--h) calc(var(--mc-s) - 15%) var(--mc-bd));color:hsl(var(--h) 55% var(--mc-tx))}
+.dates-mes .chip:hover{border-color:hsl(var(--h) 55% var(--mc-dot))}
+.dates-mes .chip[aria-pressed="true"]{background:hsl(var(--h) 58% var(--mc-sel));border-color:hsl(var(--h) 58% var(--mc-sel));color:var(--mc-sel-ink);box-shadow:0 0 0 2px var(--paper),0 0 0 4px hsl(var(--h) 58% var(--mc-sel))}
+.dates-lbl{display:flex;align-items:center;gap:7px;color:hsl(var(--h) 45% var(--mc-tx))}
+.dates-dot{width:9px;height:9px;border-radius:50%;flex:none;background:hsl(var(--h) 60% var(--mc-dot))}
+.dev-lista .dev-card{border-left:5px solid hsl(var(--h, 220) 55% var(--mc-dot))}
+.dev-fecha b{color:hsl(var(--h, 220) 50% var(--mc-tx))}
+
 /* ---- Desarrollo ---- */
 .dev{display:grid;gap:16px}
 .dev-head{display:flex;flex-wrap:wrap;gap:12px 20px;justify-content:space-between;align-items:flex-start}
@@ -358,7 +370,7 @@ tr.flash td{animation:flash 1.6s ease-out}
 <symbol id="i-luna" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></symbol>
 </svg>
   <header class="top">
-    <div class="brand"><span class="logo"><svg class="ic" aria-hidden="true"><use href="#i-libreta"/></svg></span><h1>Libreta de Clase</h1><small class="ver" title="Versión de la página">v21 · 30/11</small><small id="groupLabel">Cargando…</small></div>
+    <div class="brand"><span class="logo"><svg class="ic" aria-hidden="true"><use href="#i-libreta"/></svg></span><h1>Libreta de Clase</h1><small class="ver" title="Versión de la página">v22 · 30/11</small><small id="groupLabel">Cargando…</small></div>
     <div class="groupbar">
       <select id="groupSel" class="field" aria-label="Grupo"></select>
       <button class="btn" id="newGroupBtn"><svg class="ic" aria-hidden="true"><use href="#i-mas"/></svg>Grupo</button>
@@ -413,6 +425,8 @@ const clone = o => JSON.parse(JSON.stringify(o));
 const pad = n => String(n).padStart(2, "0");
 const todayStr = () => { const d = new Date(); return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`; };
 const DIAS = ["dom","lun","mar","mié","jue","vie","sáb"];
+const TONO_MES = [195, 25, 140, 330, 45, 215, 0, 165, 285, 95, 35, 250]; // un color por mes (tono HSL); los meses vecinos contrastan
+const tonoMes = f => TONO_MES[Number(String(f).slice(5, 7)) - 1] ?? 220;
 const fmtDate = (f, long) => { const [y,m,d] = f.split("-").map(Number); const dt = new Date(y, m-1, d);
   return long ? `${["domingo","lunes","martes","miércoles","jueves","viernes","sábado"][dt.getDay()]} ${d}/${pad(m)}/${y}` : `${DIAS[dt.getDay()]} ${d}/${pad(m)}`; };
 function toast(msg){ const t = $("#toast"); t.textContent = msg; t.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => t.hidden = true, 2400); }
@@ -899,7 +913,7 @@ async function comprimirImg(file){ // hasta 1280 px de lado, JPEG: unos pocos ci
 function viewDesarrollo(g){
   const fechas = fechasOrden(), n = fechas.length;
   const tarjetas = fechas.map(f => { const c = S.clases[f], tiene = !!temaDe(c);
-    return `<li class="dev-card" data-f="${esc(f)}">
+    return `<li class="dev-card" data-f="${esc(f)}" style="--h:${tonoMes(f)}">
       <header><div class="dev-fecha"><b>${esc(fmtDate(f))}</b><span class="muted">${horasClase(g, c)} h</span></div>
         <button class="btn sm ghost noprint" data-act="pick" data-f="${esc(f)}">Abrir la clase</button></header>
       <div class="dev-tema">${tiene ? temaHtmlDe(c) : `<p class="muted">Sin tema anotado todavía.</p>`}</div>
@@ -1019,7 +1033,7 @@ function viewClase(g){
   const est = activos(g), cols = colsClase(g, c);
   const MES = ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Setiembre", "Octubre", "Noviembre", "Diciembre"];
   const porMes = []; for (const f of fechas) { const k = f.slice(0, 7); let gm = porMes[porMes.length - 1]; if (!gm || gm.k !== k) porMes.push(gm = { k, fs: [] }); gm.fs.push(f); }
-  const chips = porMes.map(gm => `<div class="dates-mes"><span class="dates-lbl">${MES[Number(gm.k.slice(5)) - 1]} <span class="muted">${gm.fs.length}</span></span><div class="dates-fila">${gm.fs.map(f => `<button class="chip" data-act="pick" data-f="${f}" aria-pressed="${f===S.fecha}">${fmtDate(f)}</button>`).join("")}</div></div>`).join("");
+  const chips = porMes.map(gm => `<div class="dates-mes" style="--h:${tonoMes(gm.k)}"><span class="dates-lbl"><i class="dates-dot" aria-hidden="true"></i>${MES[Number(gm.k.slice(5)) - 1]} <span class="muted">${gm.fs.length}</span></span><div class="dates-fila">${gm.fs.map(f => `<button class="chip" data-act="pick" data-f="${f}" aria-pressed="${f===S.fecha}">${fmtDate(f)}</button>`).join("")}</div></div>`).join("");
   let body;
   if (!est.length) body = `<div class="empty">Este grupo no tiene estudiantes todavía.<button class="btn primary" data-act="tab" data-t="config">Cargar estudiantes</button></div>`;
   else if (!c) body = `<div class="empty"><h3>No hay registro para el ${fmtDate(S.fecha, true)}</h3><p>Creá la clase para empezar a marcar asistencia, actividades y notas.</p><button class="btn primary" data-act="create">Crear clase del ${fmtDate(S.fecha)}</button></div>`;
