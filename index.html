@@ -98,7 +98,11 @@ select.field{padding-right:28px}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .spread{justify-content:space-between}
  
-.dates{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}
+.dates{position:relative;display:grid;gap:8px;max-height:min(34vh,260px);overflow-y:auto;padding:2px 4px 2px 0}
+.dates-mes{display:grid;grid-template-columns:122px 1fr;gap:8px;align-items:start}
+.dates-lbl{font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding-top:6px;white-space:nowrap}
+.dates-fila{display:flex;flex-wrap:wrap;gap:6px}
+@media (max-width:600px){.dates-mes{grid-template-columns:1fr;gap:4px}.dates-lbl{padding-top:0}}
 .chip{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:5px 11px;font-size:.85rem;white-space:nowrap}
 .chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:700}
  
@@ -354,7 +358,7 @@ tr.flash td{animation:flash 1.6s ease-out}
 <symbol id="i-luna" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></symbol>
 </svg>
   <header class="top">
-    <div class="brand"><span class="logo"><svg class="ic" aria-hidden="true"><use href="#i-libreta"/></svg></span><h1>Libreta de Clase</h1><small class="ver" title="Versión de la página">v20 · 30/11</small><small id="groupLabel">Cargando…</small></div>
+    <div class="brand"><span class="logo"><svg class="ic" aria-hidden="true"><use href="#i-libreta"/></svg></span><h1>Libreta de Clase</h1><small class="ver" title="Versión de la página">v21 · 30/11</small><small id="groupLabel">Cargando…</small></div>
     <div class="groupbar">
       <select id="groupSel" class="field" aria-label="Grupo"></select>
       <button class="btn" id="newGroupBtn"><svg class="ic" aria-hidden="true"><use href="#i-mas"/></svg>Grupo</button>
@@ -846,7 +850,7 @@ function render(){
   if (!g) { v.innerHTML = `<div class="panel"><div class="empty"><h2>Todavía no hay grupos</h2><p>Creá un grupo con <b>+ Grupo</b>. Después cargás la lista de estudiantes pegándola o importando tu planilla de Excel.</p><button class="btn primary" data-act="newgroup">Crear el primer grupo</button>${Store.mode === "sheets" && Store.localTiene() ? `<p style="margin:8px 0 0">La planilla de Google Sheets está vacía, pero este navegador tiene datos guardados.</p><button class="btn" data-act="gsSubir">Copiar a Sheets lo guardado en este navegador</button>` : ""}${S.gsMsg ? `<p class="muted">${esc(S.gsMsg)}</p>` : ""}</div></div>${CAN_SHEETS && Store.mode !== "sheets" ? `<div style="height:18px"></div><div class="banner"><b>¿Ya tenés tus grupos en una planilla de Google Sheets?</b> Conectala acá abajo y aparecen solos. No hace falta crear ningún grupo.</div><div style="height:18px"></div>${viewSheets()}` : ""}`; return; }
   v.innerHTML = S.tab === "clase" ? viewClase(g) : S.tab === "resumen" ? viewResumen(g) : S.tab === "desarrollo" ? viewDesarrollo(g) : viewConfig(g);
   if (S.tab === "desarrollo") llenarImgsDev(g);
-  if (S.tab === "clase") updateStats();
+  if (S.tab === "clase") { updateStats(); const d = $(".dates"), b = d && d.querySelector('[aria-pressed="true"]'); if (b) { const m = b.closest(".dates-mes") || b; d.scrollTop = Math.max(0, (b.offsetTop - m.offsetTop > d.clientHeight - 40 ? b.offsetTop : m.offsetTop) - 2); } }
   if (S.tab === "config") pesosPct(g);
   pintarFicha();
 }
@@ -1013,7 +1017,9 @@ function viewClase(g){
   const fechas = fechasOrden().reverse();
   const c = S.clases[S.fecha];
   const est = activos(g), cols = colsClase(g, c);
-  const chips = fechas.map(f => `<button class="chip" data-act="pick" data-f="${f}" aria-pressed="${f===S.fecha}">${fmtDate(f)}</button>`).join("");
+  const MES = ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Setiembre", "Octubre", "Noviembre", "Diciembre"];
+  const porMes = []; for (const f of fechas) { const k = f.slice(0, 7); let gm = porMes[porMes.length - 1]; if (!gm || gm.k !== k) porMes.push(gm = { k, fs: [] }); gm.fs.push(f); }
+  const chips = porMes.map(gm => `<div class="dates-mes"><span class="dates-lbl">${MES[Number(gm.k.slice(5)) - 1]} <span class="muted">${gm.fs.length}</span></span><div class="dates-fila">${gm.fs.map(f => `<button class="chip" data-act="pick" data-f="${f}" aria-pressed="${f===S.fecha}">${fmtDate(f)}</button>`).join("")}</div></div>`).join("");
   let body;
   if (!est.length) body = `<div class="empty">Este grupo no tiene estudiantes todavía.<button class="btn primary" data-act="tab" data-t="config">Cargar estudiantes</button></div>`;
   else if (!c) body = `<div class="empty"><h3>No hay registro para el ${fmtDate(S.fecha, true)}</h3><p>Creá la clase para empezar a marcar asistencia, actividades y notas.</p><button class="btn primary" data-act="create">Crear clase del ${fmtDate(S.fecha)}</button></div>`;
