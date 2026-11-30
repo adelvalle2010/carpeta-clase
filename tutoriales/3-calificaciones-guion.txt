@@ -1,0 +1,20 @@
+[0:00.0 – 0:06.7]
+La pestaña Calificaciones reúne todas las notas del grupo, y arma los promedios por bimestre y el cierre.
+
+[0:06.7 – 0:14.4]
+Elegís el período: todo el año, o uno de los bimestres de ANEP. Cada evaluación aparece como una columna, con su fecha y su nombre.
+
+[0:14.4 – 0:23.4]
+Escribís la nota en el casillero, y se guarda en esa clase. Con Enter bajás al estudiante siguiente. A la derecha, el promedio se actualiza mientras escribís.
+
+[0:23.4 – 0:29.8]
+Con Nueva evaluación agregás, por ejemplo, un escrito a la clase que elijas, y ya podés cargar las notas.
+
+[0:29.8 – 0:40.2]
+La vista Por bimestre muestra el promedio de cada estudiante en cada período, y la nota final del año. El número grande es la calificación entera que pide ANEP, y debajo está su nivel de avance.
+
+[0:40.2 – 0:48.7]
+En Cierre elegís qué cerrás: un bimestre, o la nota final. El juicio se escribe solo según el nivel de avance, y si lo cambiás, queda tu texto.
+
+[0:48.7 – 0:56.3]
+Al final, Copiar el cierre para ANEP arma el paquete. En ANEP abrís Cerrar promedios, desplegás ese período y tocás el marcador.

@@ -1,0 +1,23 @@
+[0:00.0 – 0:06.1]
+En la pestaña Estudiantes y columnas armás el grupo y elegís qué registrar en cada clase.
+
+[0:06.1 – 0:12.1]
+Ponés el nombre del grupo y las horas de cada clase. Con el botón Grupo, arriba, creás otro grupo.
+
+[0:12.1 – 0:17.2]
+Agregás estudiantes de a uno, pegando una lista, o desde una planilla de Excel.
+
+[0:17.2 – 0:24.9]
+Elegís las columnas de la planilla: asistencia, actividad, nota, conducta u observación, y les ponés el nombre que quieras.
+
+[0:24.9 – 0:30.1]
+En Ponderación de notas decidís cuánto pesa cada tipo de evaluación en el promedio.
+
+[0:30.1 – 0:37.0]
+Conectás tu planilla de Google una sola vez, y la libreta se guarda sola. La abrís desde cualquier computadora.
+
+[0:37.0 – 0:42.4]
+Con Exportar respaldo descargás una copia de todo, y con Restaurar la recuperás.
+
+[0:42.4 – 0:49.3]
+Y arriba a la derecha elegís el estilo: claro, oscuro, o este, cuaderno. La libreta recuerda el que elijas.

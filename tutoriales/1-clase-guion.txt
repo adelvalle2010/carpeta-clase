@@ -1,0 +1,26 @@
+[0:00.0 – 0:07.8]
+En este video vemos la pestaña Clase del día, donde registrás cada clase: la asistencia, las notas, la conducta y el tema.
+
+[0:07.8 – 0:19.9]
+Arriba elegís la fecha con el calendario, el botón Hoy, o las flechas, que saltan a la clase anterior y a la siguiente. Debajo están todas tus clases, ordenadas por mes, y cada mes con su color. Tocá una fecha para abrirla.
+
+[0:19.9 – 0:28.2]
+Si la fecha todavía no tiene registro, tocá Crear clase. Cada clase tiene su cantidad de horas, y la podés cambiar si ese día fue distinto.
+
+[0:28.2 – 0:36.1]
+En el cuadro del tema escribís lo que se trabajó en la clase, con negrita, listas o enlaces. Con el botón del micrófono lo podés dictar.
+
+[0:36.1 – 0:49.1]
+En la planilla marcás la asistencia: pe de presente, a de ausente, te de tarde y jota de justificada. Si alguien faltó solo una parte, ponés a dos o jota dos, por las horas. Con el teclado, cada letra marca y pasa al estudiante siguiente.
+
+[0:49.1 – 0:56.9]
+En la misma fila marcás si hizo la actividad, la nota de uno a diez, que se pinta de verde cuando aprueba, la conducta y una observación.
+
+[0:56.9 – 1:03.6]
+Si ese día hubo un escrito o un oral, agregás una columna solo para esa clase con los botones de abajo de la tabla.
+
+[1:03.6 – 1:11.0]
+Con Cargar por voz decís, por ejemplo: Ana presente, Luis ausente, Mateo nota ocho. Y la libreta marca sola.
+
+[1:11.0 – 1:19.1]
+Si tocás el nombre de un estudiante, se abre su ficha con todo su historial: la asistencia, las faltas, las notas y las observaciones.

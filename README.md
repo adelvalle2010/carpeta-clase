@@ -129,4 +129,18 @@ El **límite de faltas fictas** se edita en el Resumen o en «Estudiantes y colu
 
 ## Ayuda y video tutorial
 
-El botón **Ayuda** de la libreta abre [`anep.html`](https://adelvalle2010.github.io/carpeta-clase/anep.html): el manual para migrar al Portafolio de ANEP y el video [`tutorial-libreta.mp4`](tutorial-libreta.mp4), que recorre toda la aplicación con un grupo de ejemplo (nombres inventados).
+El botón **Ayuda** de la libreta abre [`anep.html`](https://adelvalle2010.github.io/carpeta-clase/anep.html): el manual de toda la libreta (cada pestaña y el pase de datos con ANEP).
+
+En la carpeta [`tutoriales/`](tutoriales/) hay un video corto con voz para cada sección, con su portada y su guion con tiempos. Usan un grupo de ejemplo con nombres inventados; la voz se generó con un modelo libre de voz en español rioplatense.
+
+| Video | Duración |
+|---|---|
+| [1. Clase del día](tutoriales/1-clase.mp4) | 1:19 |
+| [2. Resumen del grupo](tutoriales/2-resumen.mp4) | 1:01 |
+| [3. Calificaciones](tutoriales/3-calificaciones.mp4) | 0:56 |
+| [4. Desarrollo](tutoriales/4-desarrollo.mp4) | 0:52 |
+| [5. Bibliografía](tutoriales/5-bibliografia.mp4) | 0:43 |
+| [6. Estudiantes y columnas](tutoriales/6-configuracion.mp4) | 0:49 |
+| [7. Pasar datos con ANEP](tutoriales/7-anep.mp4) | 0:57 |
+
+El recorrido general de noviembre sigue en [`tutorial-libreta.mp4`](tutorial-libreta.mp4).

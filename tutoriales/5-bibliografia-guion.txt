@@ -1,0 +1,17 @@
+[0:00.0 – 0:06.0]
+En la pestaña Bibliografía guardás la documentación y la bibliografía de cada grupo.
+
+[0:06.0 – 0:15.5]
+Hay dos listas: la documentación del curso, como el programa, la planificación o las rúbricas; y la bibliografía: libros, artículos, sitios web y videos.
+
+[0:15.5 – 0:23.5]
+Con Agregar completás el tipo, el título, el autor, el año, la editorial o el sitio, y un enlace, que puede ser de Google Drive.
+
+[0:23.5 – 0:29.6]
+Cada referencia se arma sola en formato APA, séptima edición, con las cursivas en su lugar.
+
+[0:29.6 – 0:37.4]
+Copiar APA copia una referencia, y Copiar toda copia la lista ordenada. Al pegarla en un documento, se mantienen las cursivas.
+
+[0:37.4 – 0:43.5]
+Si das el mismo curso a varios grupos, traés lo que ya cargaste en otro grupo, sin repetir nada.

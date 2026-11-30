@@ -1,0 +1,23 @@
+[0:00.0 – 0:05.8]
+En el Resumen del grupo ves cómo va todo el curso, estudiante por estudiante.
+
+[0:05.8 – 0:14.2]
+Arriba tenés cuatro datos: la asistencia media, cuántos estudiantes tienen alerta de faltas, el promedio del grupo y cuántos tienen cinco o más.
+
+[0:14.2 – 0:23.7]
+En la tabla está cada estudiante, con su porcentaje de asistencia, sus faltas fictas contra el límite y su promedio. El punto junto al nombre avisa a quién prestarle atención.
+
+[0:23.7 – 0:30.9]
+Podés buscar por nombre, mostrar solo a quienes tienen alerta de faltas o promedio bajo, y ordenar la lista como te sirva.
+
+[0:30.9 – 0:38.0]
+La vista Con detalle suma las faltas injustificadas, las justificadas, las tardes, las entregas y la conducta.
+
+[0:38.0 – 0:43.9]
+Y la vista Día por día muestra una columna por fecha. Tocando la fecha, abrís esa clase.
+
+[0:43.9 – 0:55.1]
+Las faltas fictas suman las horas injustificadas, más la mitad de las justificadas y de las tardes. Acá ajustás el porcentaje del límite. La barra se pone ámbar cerca del límite, y roja al pasarlo.
+
+[0:55.1 – 1:01.2]
+Con estos botones traés o llevás datos al Portafolio de ANEP, imprimís el resumen o lo descargás en Excel.

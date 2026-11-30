@@ -7,6 +7,8 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,sans-serif}
 main{max-width:780px;margin:24px auto;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:26px 30px}
 h1{margin:0 0 4px;font-size:1.6rem}h2{font-size:1.15rem;margin:30px 0 6px;padding-top:12px;border-top:1px solid var(--line)}h3{font-size:1.02rem;margin:18px 0 4px}a{color:var(--accent)}
+figure.tut{margin:10px 0 14px}figure.tut video{width:100%;border-radius:10px;border:1px solid var(--line);background:#000;display:block}figure.tut figcaption{font-size:.88rem;color:var(--muted);margin-top:5px}
+.vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin:8px 0 4px;padding:0;list-style:none}.vids a{display:grid;gap:4px;text-decoration:none;color:var(--ink);font-size:.9rem;font-weight:600}.vids img{width:100%;border-radius:8px;border:1px solid var(--line)}
 nav.indice{background:var(--info-soft);border-radius:10px;padding:10px 16px;margin:14px 0}nav.indice ol{margin:4px 0;padding-left:20px;columns:2;column-gap:28px}nav.indice li{margin:2px 0;break-inside:avoid}
 @media (max-width:600px){nav.indice ol{columns:1}}
 .bm{display:inline-block;margin:10px 0;padding:10px 18px;background:#2a4ea8;color:#fff;border-radius:8px;text-decoration:none;font-weight:700;cursor:grab}
@@ -19,13 +21,14 @@ table{border-collapse:collapse;width:100%;font-size:.95rem}th,td{border:1px soli
 <h1>📒 Ayuda de la Libreta de Clase</h1>
 <p class="muted">La <a href="./">Libreta de Clase</a> registra la asistencia, las notas, la conducta y el tema de cada clase, y lo guarda en tu planilla de Google Sheets. Con un marcador del navegador, además, pasa datos con el Portafolio Docente de ANEP en los dos sentidos.</p>
 <nav class="indice" aria-label="Contenido"><b>Contenido</b><ol>
-<li><a href="#video">Video tutorial</a></li>
+<li><a href="#video">Videos tutoriales</a></li>
 <li><a href="#clase">Clase del día</a></li>
 <li><a href="#resumen">Resumen del grupo</a></li>
 <li><a href="#calificaciones">Calificaciones</a></li>
 <li><a href="#desarrollo">Desarrollo</a></li>
 <li><a href="#bibliografia">Bibliografía</a></li>
 <li><a href="#config">Estudiantes y columnas</a></li>
+<li><a href="#anepvideo">Pasar datos con ANEP</a></li>
 <li><a href="#marcador">ANEP: instalar el marcador</a></li>
 <li><a href="#traer">ANEP: traer faltas y desarrollo</a></li>
 <li><a href="#llevar">ANEP: llevar datos al Portafolio</a></li>
@@ -33,15 +36,20 @@ table{border-collapse:collapse;width:100%;font-size:.95rem}th,td{border:1px soli
 <li><a href="#privacidad">Privacidad</a></li>
 </ol></nav>
 
-<h2 id="video">Video tutorial (2 minutos y medio)</h2>
+<h2 id="video">Videos tutoriales</h2>
+<p>Un video corto con voz para cada parte de la libreta. Tocá uno para ir a su sección.</p>
+<ul class="vids"><li><a href="#clase"><img src="tutoriales/1-clase.jpg" alt="" loading="lazy">1. Clase del día · 1:19</a></li><li><a href="#resumen"><img src="tutoriales/2-resumen.jpg" alt="" loading="lazy">2. Resumen del grupo · 1:01</a></li><li><a href="#calificaciones"><img src="tutoriales/3-calificaciones.jpg" alt="" loading="lazy">3. Calificaciones · 0:56</a></li><li><a href="#desarrollo"><img src="tutoriales/4-desarrollo.jpg" alt="" loading="lazy">4. Desarrollo · 0:52</a></li><li><a href="#bibliografia"><img src="tutoriales/5-bibliografia.jpg" alt="" loading="lazy">5. Bibliografía · 0:43</a></li><li><a href="#config"><img src="tutoriales/6-configuracion.jpg" alt="" loading="lazy">6. Estudiantes y columnas · 0:49</a></li><li><a href="#anepvideo"><img src="tutoriales/7-anep.jpg" alt="" loading="lazy">7. Pasar datos con ANEP · 0:57</a></li></ul>
+<details><summary><b>Recorrido general (video de noviembre, 2 minutos)</b></summary>
 <video controls preload="metadata" poster="tutorial-portada.jpg" style="width:100%;border-radius:10px;border:1px solid var(--line);background:#000">
   <source src="tutorial-libreta.mp4" type="video/mp4">
   Tu navegador no puede mostrar el video: <a href="tutorial-libreta.mp4">descargalo acá</a>.
 </video>
 <p class="muted" style="margin-top:6px">Recorre toda la libreta: armar el grupo, Google Sheets, la clase del día, la carga por voz, el resumen, el límite de faltas, los estilos, el juicio automático por nivel de avance, el desarrollo de las clases y el pase de datos con ANEP en los dos sentidos. <a href="tutorial-libreta.mp4" download>Descargar el video</a> · <a href="guion-narracion-tutorial.txt" download>guion de narración con tiempos</a>. Usa un grupo de ejemplo con nombres inventados.</p>
-<p class="nota">El video es de mediados de noviembre. Todavía no muestra las pestañas <b>Calificaciones</b> y <b>Bibliografía</b>, las tarjetas e imágenes del <b>Desarrollo</b>, los colores por mes ni el nuevo orden del Resumen: todo eso se explica en esta página.</p>
+<p class="nota">Este recorrido es de mediados de noviembre: no muestra Calificaciones, Bibliografía, las tarjetas del Desarrollo ni los colores por mes. Para eso están los videos de cada sección.</p></details>
 
 <h2 id="clase">Clase del día</h2>
+<figure class="tut"><video controls preload="none" poster="tutoriales/1-clase.jpg"><source src="tutoriales/1-clase.mp4" type="video/mp4">Tu navegador no puede mostrar el video: <a href="tutoriales/1-clase.mp4">descargalo acá</a>.</video>
+<figcaption>🎬 Video 1 de 7 · Clase del día (1:19, con voz) · <a href="tutoriales/1-clase.mp4" download>Descargar</a> · <a href="tutoriales/1-clase-guion.txt" download>Guion</a></figcaption></figure>
 <ul>
 <li><b>Elegir la clase:</b> con el calendario, el botón <b>Hoy</b> o las flechas <b>‹ ›</b> (clase anterior y siguiente). Debajo están todas las clases registradas, <b>agrupadas por mes</b> y en varias filas; cada mes tiene su color y la clase abierta se ve resaltada.</li>
 <li><b>Crear la clase:</b> si la fecha no tiene registro, tocá <b>Crear clase del …</b>. Cada clase tiene su cantidad de horas (el grupo trae un valor por defecto).</li>
@@ -53,6 +61,8 @@ table{border-collapse:collapse;width:100%;font-size:.95rem}th,td{border:1px soli
 </ul>
 
 <h2 id="resumen">Resumen del grupo</h2>
+<figure class="tut"><video controls preload="none" poster="tutoriales/2-resumen.jpg"><source src="tutoriales/2-resumen.mp4" type="video/mp4">Tu navegador no puede mostrar el video: <a href="tutoriales/2-resumen.mp4">descargalo acá</a>.</video>
+<figcaption>🎬 Video 2 de 7 · Resumen del grupo (1:01, con voz) · <a href="tutoriales/2-resumen.mp4" download>Descargar</a> · <a href="tutoriales/2-resumen-guion.txt" download>Guion</a></figcaption></figure>
 <ul>
 <li><b>Datos clave arriba:</b> asistencia media, estudiantes con alerta de faltas, promedio del grupo y cuántos tienen 5 o más.</li>
 <li><b>Buscar, filtrar y ordenar:</b> por nombre, «Con alerta de faltas», «Promedio bajo», o de más a menos faltas, asistencia o promedio.</li>
@@ -62,6 +72,8 @@ table{border-collapse:collapse;width:100%;font-size:.95rem}th,td{border:1px soli
 </ul>
 
 <h2 id="calificaciones">Calificaciones</h2>
+<figure class="tut"><video controls preload="none" poster="tutoriales/3-calificaciones.jpg"><source src="tutoriales/3-calificaciones.mp4" type="video/mp4">Tu navegador no puede mostrar el video: <a href="tutoriales/3-calificaciones.mp4">descargalo acá</a>.</video>
+<figcaption>🎬 Video 3 de 7 · Calificaciones (0:56, con voz) · <a href="tutoriales/3-calificaciones.mp4" download>Descargar</a> · <a href="tutoriales/3-calificaciones-guion.txt" download>Guion</a></figcaption></figure>
 <p>Las notas son las mismas que cargás en «Clase del día»: acá se ven y se editan todas juntas. Tiene tres vistas:</p>
 <h3>Notas</h3>
 <ul>
@@ -84,6 +96,8 @@ table{border-collapse:collapse;width:100%;font-size:.95rem}th,td{border:1px soli
 </ul>
 
 <h2 id="desarrollo">Desarrollo</h2>
+<figure class="tut"><video controls preload="none" poster="tutoriales/4-desarrollo.jpg"><source src="tutoriales/4-desarrollo.mp4" type="video/mp4">Tu navegador no puede mostrar el video: <a href="tutoriales/4-desarrollo.mp4">descargalo acá</a>.</video>
+<figcaption>🎬 Video 4 de 7 · Desarrollo (0:52, con voz) · <a href="tutoriales/4-desarrollo.mp4" download>Descargar</a> · <a href="tutoriales/4-desarrollo-guion.txt" download>Guion</a></figcaption></figure>
 <ul>
 <li>Todas las clases en <b>tarjetas, una debajo de otra</b> y en orden, con la fecha (del color del mes), las horas y el tema. <b>Abrir la clase</b> lleva a «Clase del día».</li>
 <li><b>Agregar imagen</b> suma fotos o capturas a una clase (una o varias a la vez). Se achican solas; tocar una la abre en grande y la ✕ la quita.</li>
@@ -93,6 +107,8 @@ table{border-collapse:collapse;width:100%;font-size:.95rem}th,td{border:1px soli
 </ul>
 
 <h2 id="bibliografia">Bibliografía</h2>
+<figure class="tut"><video controls preload="none" poster="tutoriales/5-bibliografia.jpg"><source src="tutoriales/5-bibliografia.mp4" type="video/mp4">Tu navegador no puede mostrar el video: <a href="tutoriales/5-bibliografia.mp4">descargalo acá</a>.</video>
+<figcaption>🎬 Video 5 de 7 · Bibliografía (0:43, con voz) · <a href="tutoriales/5-bibliografia.mp4" download>Descargar</a> · <a href="tutoriales/5-bibliografia-guion.txt" download>Guion</a></figcaption></figure>
 <ul>
 <li>Cada grupo tiene dos listas: <b>Documentación del curso</b> (programa, planificación, normativa, circulares, rúbricas, material de clase) y <b>Bibliografía</b> (libros, capítulos, artículos, sitios web, videos, documentos oficiales, software).</li>
 <li><b>Agregar</b> pide tipo, título, autor, año, editorial o sitio, un enlace (sirve uno de Google Drive) y para qué se usa. Los archivos no se suben: guardalos en Drive y pegá el enlace.</li>
@@ -101,6 +117,8 @@ table{border-collapse:collapse;width:100%;font-size:.95rem}th,td{border:1px soli
 </ul>
 
 <h2 id="config">Estudiantes y columnas</h2>
+<figure class="tut"><video controls preload="none" poster="tutoriales/6-configuracion.jpg"><source src="tutoriales/6-configuracion.mp4" type="video/mp4">Tu navegador no puede mostrar el video: <a href="tutoriales/6-configuracion.mp4">descargalo acá</a>.</video>
+<figcaption>🎬 Video 6 de 7 · Estudiantes y columnas (0:49, con voz) · <a href="tutoriales/6-configuracion.mp4" download>Descargar</a> · <a href="tutoriales/6-configuracion-guion.txt" download>Guion</a></figcaption></figure>
 <ul>
 <li><b>Grupo</b>, <b>Estudiantes</b> (de a uno, pegando una lista o desde Excel) y <b>Columnas de la planilla</b>.</li>
 <li><b>Ponderación de notas:</b> cuánto pesa cada tipo de evaluación en el promedio.</li>
@@ -108,7 +126,11 @@ table{border-collapse:collapse;width:100%;font-size:.95rem}th,td{border:1px soli
 <li>Arriba a la derecha se elige el estilo: claro, oscuro o cuaderno.</li>
 </ul>
 
-<h2 id="marcador">ANEP: instalar el marcador (una sola vez)</h2>
+<h2 id="anepvideo">Pasar datos con ANEP</h2>
+<figure class="tut"><video controls preload="none" poster="tutoriales/7-anep.jpg"><source src="tutoriales/7-anep.mp4" type="video/mp4">Tu navegador no puede mostrar el video: <a href="tutoriales/7-anep.mp4">descargalo acá</a>.</video>
+<figcaption>🎬 Video 7 de 7 · Pasar datos con ANEP (0:57, con voz) · <a href="tutoriales/7-anep.mp4" download>Descargar</a> · <a href="tutoriales/7-anep-guion.txt" download>Guion</a></figcaption></figure>
+
+<h3 id="marcador">Instalar el marcador (una sola vez)</h3>
 <p>Mostrá la barra de marcadores (<code>Ctrl+Shift+B</code>) y <b>arrastrá este botón hasta la barra</b>:</p>
 <p><a class="bm" href="__MARCADOR__" onclick="alert('No se hace clic acá: arrastrá el botón hasta la barra de marcadores.');return false">📒 Migrar desde la Libreta</a></p>
 <small>Funciona en Chrome, Edge y Firefox, en la computadora. Desde esta versión <b>se actualiza solo</b>: cada vez que lo tocás usa la última versión publicada. Si tenías uno anterior, borralo de la barra y arrastrá este (es la última vez).</small>

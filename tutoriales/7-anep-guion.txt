@@ -1,0 +1,23 @@
+[0:00.0 – 0:06.8]
+En este video vemos cómo pasar datos entre la libreta y el Portafolio Docente de ANEP, en los dos sentidos.
+
+[0:06.8 – 0:14.4]
+Primero, una sola vez, instalás el marcador: arrastrás este botón a la barra de marcadores de Chrome. Después se actualiza solo.
+
+[0:14.4 – 0:21.3]
+En el Resumen, en el recuadro ANEP, tocás Migrar. El panel tiene dos pestañas: Llevar a ANEP, y Traer de ANEP.
+
+[0:21.3 – 0:29.9]
+Cada tarjeta copia una cosa: la asistencia de un día, las notas con su tipo de evaluación, el cierre con los juicios, o el desarrollo de las clases.
+
+[0:29.9 – 0:38.5]
+En la pantalla de ANEP tocás el marcador, y Completar. Queda en verde lo que puso. El marcador nunca guarda: revisás, y apretás Guardar vos.
+
+[0:38.5 – 0:46.3]
+Para traer datos, en Pasaje de Lista tocás el marcador, elegís las fechas, y Leer faltas. Después, Abrir en la Libreta.
+
+[0:46.3 – 0:51.8]
+En la libreta ves fecha por fecha lo que llega, y recién cuando tocás Traer, se guarda.
+
+[0:51.8 – 0:57.2]
+Si tenés dudas, el botón Ayuda abre el manual completo, con todos estos videos.
