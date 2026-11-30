@@ -284,6 +284,27 @@ tr.flash td{animation:flash 1.6s ease-out}
 .rs-prom{font-family:var(--f-display);font-size:1.1rem;font-weight:700}.rs-prom.bad{color:var(--bad)}
 .rs-tab tbody tr[hidden]{display:none}
 @media (max-width:700px){.rs-stats{grid-template-columns:1fr 1fr}.rs-st{padding:10px 12px}.rs-st b{font-size:1.4rem}.rs-tab td.name,.rs-tab th.name{min-width:150px;white-space:normal}.rs-seg{margin-left:0}.rs-search input{width:100%}.rs-search{flex:1 1 100%}.rs-st{border-bottom:1px solid var(--line)}}
+
+/* ---- Desarrollo ---- */
+.dev{display:grid;gap:16px}
+.dev-head{display:flex;flex-wrap:wrap;gap:12px 20px;justify-content:space-between;align-items:flex-start}
+.dev-head h2{margin:0 0 2px}.dev-head p{margin:0;font-size:.92rem}
+.dev-nota{margin:0;font-size:.86rem;background:var(--soft);border-radius:var(--r);padding:9px 14px;color:var(--muted)}
+.dev-lista{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.dev-card{border:1px solid var(--line);border-radius:12px;background:var(--paper);padding:16px 18px;display:grid;gap:12px;box-shadow:var(--shadow)}
+.dev-card>header{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.dev-fecha{display:flex;align-items:baseline;gap:10px}
+.dev-fecha b{font-family:var(--f-display);font-size:1.15rem}
+.dev-tema{line-height:1.55;font-size:.97rem;max-width:72ch}.dev-tema p{margin:0 0 6px}.dev-tema ul,.dev-tema ol{margin:4px 0;padding-left:22px}.dev-tema a{color:var(--accent)}
+.dev-imgs:empty{display:none}
+.dev-imgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.dev-fig{margin:0;position:relative}
+.dev-fig img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;border:1px solid var(--line);display:block}
+.dev-zoom{border:0;padding:0;background:none;cursor:zoom-in;display:block;width:100%}
+.dev-del{position:absolute;top:6px;right:6px;width:26px;height:26px;border-radius:50%;border:0;background:rgba(0,0,0,.65);color:#fff;cursor:pointer;font-size:.8rem}
+.dev-acc{display:flex;justify-content:flex-start}
+@media print{.dev-card{break-inside:avoid;box-shadow:none}.dev-fig img{aspect-ratio:auto;max-height:260px;width:auto}}
+@media (max-width:700px){.dev-imgs{grid-template-columns:repeat(2,1fr)}}
 @media print{.rs-tools,.rs-acts,.rs-link{display:none!important}.rs-stats{border:1px solid #bbb}}
 @media (prefers-reduced-motion:no-preference){.chip,.btn,.cyc{transition:background .12s,border-color .12s}}
 @media (prefers-reduced-motion:reduce){tr.flash td{animation:none}}
@@ -317,7 +338,7 @@ tr.flash td{animation:flash 1.6s ease-out}
 <symbol id="i-luna" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></symbol>
 </svg>
   <header class="top">
-    <div class="brand"><span class="logo"><svg class="ic" aria-hidden="true"><use href="#i-libreta"/></svg></span><h1>Libreta de Clase</h1><small class="ver" title="Versión de la página">v18 · 13/11</small><small id="groupLabel">Cargando…</small></div>
+    <div class="brand"><span class="logo"><svg class="ic" aria-hidden="true"><use href="#i-libreta"/></svg></span><h1>Libreta de Clase</h1><small class="ver" title="Versión de la página">v19 · 30/11</small><small id="groupLabel">Cargando…</small></div>
     <div class="groupbar">
       <select id="groupSel" class="field" aria-label="Grupo"></select>
       <button class="btn" id="newGroupBtn"><svg class="ic" aria-hidden="true"><use href="#i-mas"/></svg>Grupo</button>
@@ -347,6 +368,7 @@ tr.flash td{animation:flash 1.6s ease-out}
   <nav class="tabs" role="tablist">
     <button class="tab" role="tab" data-tab="clase" aria-selected="true"><svg class="ic" aria-hidden="true"><use href="#i-dia"/></svg>Clase del día</button>
     <button class="tab" role="tab" data-tab="resumen" aria-selected="false"><svg class="ic" aria-hidden="true"><use href="#i-resumen"/></svg>Resumen del grupo</button>
+    <button class="tab" role="tab" data-tab="desarrollo" aria-selected="false"><svg class="ic" aria-hidden="true"><use href="#i-recursos"/></svg>Desarrollo</button>
     <button class="tab" role="tab" data-tab="config" aria-selected="false"><svg class="ic" aria-hidden="true"><use href="#i-gente"/></svg>Estudiantes y columnas</button>
   </nav>
  
@@ -806,12 +828,101 @@ function render(){
     <button class="btn primary" id="reintentarBtn">${ic("refrescar")}Reintentar</button></div></div>`; return; }
   if (S.loading) { v.innerHTML = `<div class="panel"><div class="empty">Cargando tus datos guardados…</div></div>`; return; }
   if (!g) { v.innerHTML = `<div class="panel"><div class="empty"><h2>Todavía no hay grupos</h2><p>Creá un grupo con <b>+ Grupo</b>. Después cargás la lista de estudiantes pegándola o importando tu planilla de Excel.</p><button class="btn primary" data-act="newgroup">Crear el primer grupo</button>${Store.mode === "sheets" && Store.localTiene() ? `<p style="margin:8px 0 0">La planilla de Google Sheets está vacía, pero este navegador tiene datos guardados.</p><button class="btn" data-act="gsSubir">Copiar a Sheets lo guardado en este navegador</button>` : ""}${S.gsMsg ? `<p class="muted">${esc(S.gsMsg)}</p>` : ""}</div></div>${CAN_SHEETS && Store.mode !== "sheets" ? `<div style="height:18px"></div><div class="banner"><b>¿Ya tenés tus grupos en una planilla de Google Sheets?</b> Conectala acá abajo y aparecen solos. No hace falta crear ningún grupo.</div><div style="height:18px"></div>${viewSheets()}` : ""}`; return; }
-  v.innerHTML = S.tab === "clase" ? viewClase(g) : S.tab === "resumen" ? viewResumen(g) : viewConfig(g);
+  v.innerHTML = S.tab === "clase" ? viewClase(g) : S.tab === "resumen" ? viewResumen(g) : S.tab === "desarrollo" ? viewDesarrollo(g) : viewConfig(g);
+  if (S.tab === "desarrollo") llenarImgsDev(g);
   if (S.tab === "clase") updateStats();
   if (S.tab === "config") pesosPct(g);
   pintarFicha();
 }
  
+/* ---------- desarrollo: todas las clases en tarjetas, una debajo de otra ----------
+   El tema se guarda en la planilla (como siempre). Las imágenes pesan demasiado para una celda de Sheets,
+   así que se guardan en este navegador (IndexedDB), comprimidas, y no se suben a la planilla. */
+const IMG_DB = "libreta-imagenes";
+let imgDbP = null, urlsDev = [];
+function abrirImgDB(){
+  return imgDbP ||= new Promise((res, rej) => {
+    const r = indexedDB.open(IMG_DB, 1);
+    r.onupgradeneeded = () => { const st = r.result.createObjectStore("imagenes", { keyPath: "id" }); st.createIndex("clase", "clase"); };
+    r.onsuccess = () => res(r.result); r.onerror = () => { imgDbP = null; rej(r.error); };
+  });
+}
+async function guardarImg(gid, f, blob, nombre){
+  const db = await abrirImgDB(), id = uid("img");
+  return new Promise((res, rej) => { const tx = db.transaction("imagenes", "readwrite");
+    tx.objectStore("imagenes").put({ id, clase: gid + "|" + f, blob, nombre, creado: Date.now() });
+    tx.oncomplete = () => res(id); tx.onerror = () => rej(tx.error); });
+}
+async function borrarImg(id){
+  const db = await abrirImgDB();
+  return new Promise((res, rej) => { const tx = db.transaction("imagenes", "readwrite");
+    tx.objectStore("imagenes").delete(id); tx.oncomplete = () => res(); tx.onerror = () => rej(tx.error); });
+}
+async function imgsDelGrupo(gid){ // { fecha: [imagen, …] } solo de este grupo
+  const db = await abrirImgDB();
+  return new Promise((res, rej) => {
+    const q = db.transaction("imagenes").objectStore("imagenes").index("clase").getAll(IDBKeyRange.bound(gid + "|", gid + "|￿"));
+    q.onsuccess = () => { const m = {}; for (const r of q.result) (m[r.clase.slice(gid.length + 1)] ||= []).push(r);
+      for (const k in m) m[k].sort((a, b) => a.creado - b.creado); res(m); };
+    q.onerror = () => rej(q.error);
+  });
+}
+async function comprimirImg(file){ // hasta 1280 px de lado, JPEG: unos pocos cientos de KB
+  const url = URL.createObjectURL(file);
+  const img = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = () => rej(new Error("no es una imagen válida")); i.src = url; });
+  URL.revokeObjectURL(url);
+  const k = Math.min(1, 1280 / Math.max(img.naturalWidth, img.naturalHeight)), c = document.createElement("canvas");
+  c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k);
+  const cx = c.getContext("2d"); cx.fillStyle = "#fff"; cx.fillRect(0, 0, c.width, c.height); cx.drawImage(img, 0, 0, c.width, c.height);
+  return new Promise((res, rej) => c.toBlob(b => b ? res(b) : rej(new Error("no se pudo comprimir")), "image/jpeg", 0.82));
+}
+function viewDesarrollo(g){
+  const fechas = fechasOrden(), n = fechas.length;
+  const tarjetas = fechas.map(f => { const c = S.clases[f], tiene = !!temaDe(c);
+    return `<li class="dev-card" data-f="${esc(f)}">
+      <header><div class="dev-fecha"><b>${esc(fmtDate(f))}</b><span class="muted">${horasClase(g, c)} h</span></div>
+        <button class="btn sm ghost noprint" data-act="pick" data-f="${esc(f)}">Abrir la clase</button></header>
+      <div class="dev-tema">${tiene ? temaHtmlDe(c) : `<p class="muted">Sin tema anotado todavía.</p>`}</div>
+      <div class="dev-imgs" data-clase="${esc(f)}"></div>
+      <div class="dev-acc noprint"><button class="btn sm" data-dev-act="add" data-f="${esc(f)}">${ic("mas")}Agregar imagen</button></div>
+    </li>`; }).join("");
+  return `<section class="panel dev">
+    <header class="dev-head"><div><h2>Desarrollo de ${esc(g.nombre)}</h2>
+      <p class="muted">${n === 1 ? "1 clase" : n + " clases"}, una debajo de otra, en orden. Cada una con su tema e imágenes.</p></div>
+      <div class="row noprint"><button class="btn" data-act="imprimir">${ic("imprimir")}Imprimir</button></div></header>
+    <p class="dev-nota noprint">Las imágenes se guardan en este navegador y no se suben a Google Sheets, porque una planilla no admite archivos de ese tamaño. Los temas sí se guardan en la planilla.</p>
+    <input type="file" id="devFile" accept="image/*" multiple hidden>
+    ${n ? `<ol class="dev-lista">${tarjetas}</ol>` : `<div class="empty"><h2>Todavía no hay clases</h2><p>Cuando registres una clase, su tema aparece acá.</p></div>`}
+  </section>`;
+}
+async function llenarImgsDev(g){
+  urlsDev.forEach(u => URL.revokeObjectURL(u)); urlsDev = [];
+  let mapa; try { mapa = await imgsDelGrupo(g.id); } catch (e) { console.error(e); toast("No pude leer las imágenes guardadas en este navegador."); return; }
+  document.querySelectorAll(".dev-imgs").forEach(el => {
+    const lista = mapa[el.dataset.clase] || [];
+    el.innerHTML = lista.map(r => { const u = URL.createObjectURL(r.blob); urlsDev.push(u);
+      return `<figure class="dev-fig"><button class="dev-zoom" data-dev-act="ver" data-u="${u}" title="Ver ${esc(r.nombre || "imagen")} en grande"><img src="${u}" alt="${esc(r.nombre || "Imagen de la clase")}"></button><button class="dev-del noprint" data-dev-act="del" data-id="${esc(r.id)}" aria-label="Quitar esta imagen">✕</button></figure>`; }).join("");
+  });
+}
+document.addEventListener("click", async ev => {
+  const t = ev.target.closest("[data-dev-act]"), g = grupo(); if (!t || !g) return;
+  const a = t.dataset.devAct;
+  if (a === "add") { S.devF = t.dataset.f; const inp = $("#devFile"); inp.value = ""; inp.click(); return; }
+  if (a === "ver") { window.open(t.dataset.u, "_blank", "noopener"); return; }
+  if (a === "del") { if (!confirm("¿Quitar esta imagen de la clase? No se puede deshacer.")) return;
+    try { await borrarImg(t.dataset.id); } catch (e) { toast("No pude quitar la imagen."); return; }
+    llenarImgsDev(g); toast("Imagen quitada."); }
+});
+document.addEventListener("change", async ev => {
+  if (ev.target.id !== "devFile") return;
+  const g = grupo(), f = S.devF, files = [...ev.target.files];
+  if (!g || !f || !files.length) return;
+  let ok = 0;
+  for (const x of files) { try { await guardarImg(g.id, f, await comprimirImg(x), x.name); ok++; } catch (e) { toast("No se pudo guardar «" + x.name + "»: " + e.message); } }
+  await llenarImgsDev(g);
+  if (ok) toast(ok === 1 ? "Imagen agregada a la clase." : ok + " imágenes agregadas a la clase.");
+});
+
 /* ---------- vista: clase del día ---------- */
 function viewClase(g){
   const fechas = fechasOrden().reverse();
