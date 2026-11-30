@@ -108,14 +108,15 @@ La libreta no puede escribir dentro del Portafolio (es otro sitio y usa la sesi�
 
 Archivos: `marcador-anep.js` (fuente del marcador), `anep.plantilla.html` y `armar-anep.js` (`node armar-anep.js` regenera `anep.html`).
 
-## Traer faltas desde ANEP
+## Traer faltas y desarrollo desde ANEP
 
-En **Resumen del grupo → ⬇ Traer de ANEP** se pega lo que copia el marcador en dos pantallas:
+En **Resumen del grupo → ⬇ Traer de ANEP** (o en la pestaña **Desarrollo → Traer de ANEP**) se pega lo que copia el marcador en tres pantallas:
 
 | Pantalla de ANEP | Qué lee el marcador | Qué hace la libreta |
 |---|---|---|
 | «Pasaje de Lista» (Registro de inasistencias de UTU) | Las faltas (horas injustificadas y justificadas) de cada fecha de un rango y días de la semana elegidos. Pide la misma pantalla con otra fecha, de a tres por vez; solo lee. | Muestra las fechas con faltas de este grupo, crea las clases que no existan, marca presentes al resto (respeta las T) y lista las diferencias; solo las pisa si se marca «Usar lo de ANEP…». |
 | Calificaciones → Cerrar promedios | El total de faltas fictas (columna In.Fictas), con horas injustificadas, justificadas y fecha de obtención. | Lo guarda en `anepFictas` y lo muestra en la columna «Fictas ANEP» del Resumen. |
+| Desarrollo (Desarrollo del curso) | Fecha, horas, dictado y texto (con formato) de cada clase entre dos fechas; muestra todas las filas de la tabla y junta los registros del mismo día. Solo lee. | En la pestaña **Desarrollo** muestra cada clase como «Clase nueva», «Completa el tema», «Tema distinto» o «Ya está igual». Completa los temas vacíos y crea las clases que falten (con las horas de ANEP, sin asistencia); los temas distintos solo se reemplazan si se marca. Las no dictadas vienen sin tildar. |
 
 Los nombres se emparejan aunque ANEP los abrevie («ACOSTA SABRINA» → «ACOSTA IRUTE, SABRINA MIKAELA»); los estudiantes de ANEP que no están en el grupo (por ejemplo, el grupo del otro semestre) se ignoran.
 
