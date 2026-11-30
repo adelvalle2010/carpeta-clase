@@ -5,6 +5,8 @@
                      o Evaluación individual (lo mismo, casillero por casillero de cada estudiante en el período abierto)
      · cierre      → Portafolio Docente → Cerrar promedios: calificación y juicio conceptual del período abierto
      · desarrollo  → Portafolio Docente → Desarrollo: fecha, horas y tema de cada clase, una por vez (salta las ya cargadas)
+   Y en sentido contrario (⬇ De esta pantalla a la Libreta): faltas (UTU), total de fictas (Cerrar promedios) y el desarrollo
+   del curso en un rango de fechas (pestaña Desarrollo).
    Y al revés («⬇ De esta pantalla a la Libreta»): en el Registro de inasistencias lee las faltas de un rango de fechas
    (pide la misma pantalla con otra fecha, de a tres por vez) y en Cerrar promedios lee el total de fictas; copia un paquete
    «tipo: faltas | fictas» que se pega en la Libreta (Resumen → «⬇ Traer de ANEP»).
@@ -231,6 +233,39 @@
     return { app: "libreta-anep", v: 1, tipo: "faltas", origen: "utu", asignatura: ((byId("MATCODDES") || {}).value || "").replace(/^\d+-/, "").trim(), grupo: (byId("GRPCOD_0001") || {}).value || "",
       desde: desde, hasta: hasta, dias: dias, leidas: st.hechas - st.fallidas.length, fallidas: st.fallidas, estudiantes: Object.keys(st.nombres), fechas: st.res };
   }
+  function esDesarrolloPg() { return !!document.querySelector('[id$="tablaDesarrollo_data"]'); }
+  function textoCelda(td) { if (!td) return ""; var c = td.cloneNode(true); Array.prototype.forEach.call(c.querySelectorAll(".ui-column-title"), function (x) { x.remove(); }); return c.textContent.replace(/\s+/g, " ").trim(); }
+  function leerDesarrollo(desde, hasta) { // todas las filas de «Desarrollo del curso» entre dos fechas (ANEP muestra día y mes, sin año)
+    return new Promise(function (ok) {
+      var w = window.PF ? PF("tablaDesarrollo") : null, leer = function () {
+        var tb = document.querySelector('[id$="tablaDesarrollo_data"]'), porFecha = {}, anio = Number(String(hasta).slice(0, 4)) || new Date().getFullYear(), filtradas = 0;
+        Array.prototype.forEach.call(tb ? tb.rows : [], function (r) {
+          var d = parseInt(textoCelda(r.querySelector("td.tddia")), 10), m = parseInt(textoCelda(r.querySelector("td.tdmes")), 10); if (!d || !m) return;
+          var f = anio + "-" + dos(m) + "-" + dos(d); if (f > hasta) f = (anio - 1) + "-" + dos(m) + "-" + dos(d);
+          if (f < desde || f > hasta) { filtradas++; return; }
+          var box = r.querySelector("td.tddesarrollo .boxareatexto") || r.querySelector("td.tddesarrollo"), cl = box ? box.cloneNode(true) : null;
+          if (cl) Array.prototype.forEach.call(cl.querySelectorAll(".ui-column-title,script,style"), function (x) { x.remove(); });
+          var html = cl ? cl.innerHTML : "", texto = cl ? (cl.innerText || cl.textContent || "").trim() : "";
+          var cant = r.querySelector("td.tdcant .celdaCantidad"), h = parseInt(cant ? cant.textContent : textoCelda(r.querySelector("td.tdcant")), 10) || 0;
+          var dict = !/^no/i.test(textoCelda(r.querySelector("td.tddict"))), tipo = textoCelda(r.querySelector("td.tdtipoclase"));
+          var x = porFecha[f];
+          if (x) { x.html += "<div><br></div>" + html; x.texto += "\n\n" + texto; x.horas = Math.min(8, x.horas + h); x.dictado = x.dictado || dict; } // dos registros el mismo día: se juntan
+          else porFecha[f] = { fecha: f, horas: h, texto: texto, html: html, dictado: dict, tipo: tipo };
+        });
+        var filas = Object.keys(porFecha).sort().map(function (k) { return porFecha[k]; });
+        ok({ filas: filas, total: tb ? tb.rows.length : 0, fuera: filtradas });
+      };
+      try {
+        var total = w && w.cfg.paginator ? w.cfg.paginator.rowCount : 0, tb = document.querySelector('[id$="tablaDesarrollo_data"]');
+        if (w && w.paginator && tb && tb.rows.length < total) { // mostrar todas las filas (por defecto ANEP muestra 10)
+          w.paginator.setRowsPerPage(Math.max(total, 10));
+          var t0 = Date.now(), espera = function () { var t = document.querySelector('[id$="tablaDesarrollo_data"]'); if ((t && t.rows.length >= total) || Date.now() - t0 > 10000) leer(); else setTimeout(espera, 250); };
+          return setTimeout(espera, 300);
+        }
+      } catch (e) {}
+      leer();
+    });
+  }
   function leerTotales() {
     var obtenido = "", asign = "";
     var filas = Array.prototype.map.call(document.querySelectorAll("tr.filaalumno"), function (tr) {
@@ -321,6 +356,7 @@
     '<div class="trutu" hidden><small style="margin:0 0 4px">Lee las faltas guardadas en este registro, fecha por fecha. Solo lee: no cambia nada.</small><label class="inl">Desde <input type="date" class="d1"></label><label class="inl">hasta <input type="date" class="d2"></label><div class="dias">Días: ' +
     ["L", "M", "X", "J", "V", "S"].map(function (d, i) { return '<label class="inl"><input type="checkbox" value="' + (i + 1) + '">' + d + "</label>"; }).join("") + '</div><button class="leer">Leer faltas</button><button class="alt det" hidden>Detener</button></div>' +
     '<div class="trci" hidden><small style="margin:0 0 4px">Lee el total de faltas fictas de cada estudiante (columna In.Fictas). Para tenerlo al día, actualizá antes esa columna con su ícono.</small><button class="leer2">Leer el total de faltas</button></div>' +
+    '<div class="trdev" hidden><small style="margin:0 0 4px">Lee el desarrollo de las clases (fecha, horas y tema) entre dos fechas. Solo lee: no cambia nada.</small><label class="inl">Desde <input type="date" class="dd1"></label><label class="inl">hasta <input type="date" class="dd2"></label><button class="leer3">Leer el desarrollo</button></div>' +
     '<div class="r trr"></div><button class="ab" hidden>Abrir en la Libreta ↗</button><button class="alt cp" hidden>Copiar</button><textarea class="out" readonly hidden></textarea></div></div>';
   var q = function (s) { return root.querySelector(s); };
   var paquete = null;
@@ -371,8 +407,9 @@
   var PREF = "libreta-anep-traer", prefs = {};
   try { prefs = JSON.parse(localStorage.getItem(PREF) || "{}") || {}; } catch (e) {}
   function prepararTraer() {
-    var utu = esRegistroUtu(), ci = !utu && esCierre();
-    q(".tr").hidden = !(utu || ci); q(".trutu").hidden = !utu; q(".trci").hidden = !ci;
+    var utu = esRegistroUtu(), ci = !utu && esCierre(), dv = !utu && !ci && esDesarrolloPg();
+    q(".tr").hidden = !(utu || ci || dv); q(".trutu").hidden = !utu; q(".trci").hidden = !ci; q(".trdev").hidden = !dv;
+    if (dv && !q(".dd2").value) { var hoy2 = isoDe(new Date()); q(".dd2").value = hoy2; q(".dd1").value = prefs.devDesde && prefs.devDesde < hoy2 ? prefs.devDesde : hoy2.slice(0, 4) + "-03-01"; }
     if (utu && !q(".d2").value) {
       var hoy = isoDe(new Date()), enPantalla = isoDeDmy(byId("vFECHA").defaultValue); if (enPantalla > hoy) hoy = enPantalla;
       q(".d2").value = hoy; q(".d1").value = prefs.desde && prefs.desde < hoy ? prefs.desde : hoy.slice(0, 4) + "-03-01";
@@ -426,6 +463,20 @@
         (fs.length ? '<div style="font-size:12px">' + fs.map(function (f) { return dmy(f) + " (" + st.res[f].length + ")"; }).join(" · ") + "</div>" : "") +
         (st.parar && !st.error ? '<div class="av">Detenido antes de terminar: el paquete tiene solo lo leído.</div>' : "") +
         (st.fallidas.length ? '<div class="av">No pude leer ' + st.fallidas.length + " fecha" + (st.fallidas.length === 1 ? "" : "s") + ": " + st.fallidas.map(dmy).join(", ") + (st.error === "sesion" ? ". Parece que se cerró la sesión." : "") + "</div>" : ""));
+    });
+  });
+  q(".leer3").addEventListener("click", function () {
+    var d1 = q(".dd1").value, d2 = q(".dd2").value;
+    if (!d1 || !d2 || d1 > d2) { q(".trr").innerHTML = '<span class="mal">Revisá las fechas: «desde» tiene que ser anterior a «hasta».</span>'; return; }
+    try { prefs.devDesde = d1; localStorage.setItem(PREF, JSON.stringify(prefs)); } catch (e) {}
+    q(".leer3").disabled = true; q(".cp").hidden = true; q(".ab").hidden = true; q(".out").hidden = true; q(".trr").textContent = "Leyendo el desarrollo…";
+    leerDesarrollo(d1, d2).then(function (st) {
+      q(".leer3").disabled = false;
+      if (!st.total) { q(".trr").innerHTML = '<span class="mal">No encontré la tabla «Desarrollo del curso» en esta pantalla.</span>'; return; }
+      var f = st.filas, h = f.reduce(function (a, x) { return a + (x.dictado ? x.horas : 0); }, 0), nd = f.filter(function (x) { return !x.dictado; }).length;
+      if (!f.length) { q(".trr").innerHTML = '<span class="mal">No hay clases en el desarrollo entre el ' + dmy(d1) + " y el " + dmy(d2) + ".</span>"; return; }
+      var paq = { app: "libreta-anep", v: 1, tipo: "desarrollo-anep", asignatura: String(document.title || "").split("|")[0].trim(), desde: d1, hasta: d2, obtenido: dmy(isoDe(new Date())), filas: f };
+      mostrarSalida(paq, '<span class="ok">Leí <b>' + f.length + "</b> clase" + (f.length === 1 ? "" : "s") + " del desarrollo, del " + dmy(f[0].fecha) + " al " + dmy(f[f.length - 1].fecha) + " (" + h + " h dictadas" + (nd ? ", " + nd + " no dictada" + (nd === 1 ? "" : "s") : "") + ").</span>");
     });
   });
   q(".leer2").addEventListener("click", function () {
