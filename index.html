@@ -303,7 +303,23 @@ tr.flash td{animation:flash 1.6s ease-out}
 .dev-zoom{border:0;padding:0;background:none;cursor:zoom-in;display:block;width:100%}
 .dev-del{position:absolute;top:6px;right:6px;width:26px;height:26px;border-radius:50%;border:0;background:rgba(0,0,0,.65);color:#fff;cursor:pointer;font-size:.8rem}
 .dev-acc{display:flex;justify-content:flex-start}
-@media print{.dev-card{break-inside:avoid;box-shadow:none}.dev-fig img{aspect-ratio:auto;max-height:260px;width:auto}}
+
+.dv-ayuda{display:grid;gap:12px;background:var(--soft);border-radius:12px;padding:14px}
+.dv-ayuda .pasosimp li{background:var(--paper)}
+.dv-imp{border:1px solid var(--accent);border-radius:12px;padding:14px 16px;display:grid;gap:12px;background:var(--paper)}
+.dv-imp>header{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.dv-imp h3{margin:0 0 2px;font-size:1.05rem}.dv-imp p{margin:0}
+.dv-cnt{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:.9rem;color:var(--muted)}.dv-cnt b{color:var(--ink);font-size:1.05rem}
+.dv-sel{gap:6px}
+.dv-tab td{font-family:var(--f-body);font-size:.92rem}.dv-tab td.dv-txt,.dv-tab th.dv-txt{text-align:left;min-width:280px;white-space:normal}
+.dv-t{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;line-height:1.45}
+.dv-ant{margin-top:6px;font-size:.84rem;color:var(--warn)}
+.dv-tab tr.dv-off td{opacity:.55}
+.dv-est{display:inline-block;padding:2px 9px;border-radius:999px;font-size:.8rem;font-weight:700;white-space:nowrap}
+.dv-est.nueva{background:var(--accent-soft);color:var(--accent)}.dv-est.vacia{background:var(--ok-soft);color:var(--ok)}
+.dv-est.distinta{background:var(--warn-soft);color:var(--warn)}.dv-est.igual{background:var(--soft);color:var(--muted)}
+.dv-imp label.chk{display:flex;gap:8px;align-items:center;font-size:.92rem}
+@media print{.dv-imp,.dv-ayuda{display:none}.dev-card{break-inside:avoid;box-shadow:none}.dev-fig img{aspect-ratio:auto;max-height:260px;width:auto}}
 @media (max-width:700px){.dev-imgs{grid-template-columns:repeat(2,1fr)}}
 @media print{.rs-tools,.rs-acts,.rs-link{display:none!important}.rs-stats{border:1px solid #bbb}}
 @media (prefers-reduced-motion:no-preference){.chip,.btn,.cyc{transition:background .12s,border-color .12s}}
@@ -338,7 +354,7 @@ tr.flash td{animation:flash 1.6s ease-out}
 <symbol id="i-luna" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></symbol>
 </svg>
   <header class="top">
-    <div class="brand"><span class="logo"><svg class="ic" aria-hidden="true"><use href="#i-libreta"/></svg></span><h1>Libreta de Clase</h1><small class="ver" title="Versión de la página">v19 · 30/11</small><small id="groupLabel">Cargando…</small></div>
+    <div class="brand"><span class="logo"><svg class="ic" aria-hidden="true"><use href="#i-libreta"/></svg></span><h1>Libreta de Clase</h1><small class="ver" title="Versión de la página">v20 · 30/11</small><small id="groupLabel">Cargando…</small></div>
     <div class="groupbar">
       <select id="groupSel" class="field" aria-label="Grupo"></select>
       <button class="btn" id="newGroupBtn"><svg class="ic" aria-hidden="true"><use href="#i-mas"/></svg>Grupo</button>
@@ -889,11 +905,22 @@ function viewDesarrollo(g){
   return `<section class="panel dev">
     <header class="dev-head"><div><h2>Desarrollo de ${esc(g.nombre)}</h2>
       <p class="muted">${n === 1 ? "1 clase" : n + " clases"}, una debajo de otra, en orden. Cada una con su tema e imágenes.</p></div>
-      <div class="row noprint"><button class="btn" data-act="imprimir">${ic("imprimir")}Imprimir</button></div></header>
+      <div class="row noprint"><button class="btn" data-dev-act="ayudaAnep" aria-expanded="${!!S.devAyuda}">${ic("bajar")}Traer de ANEP</button><button class="btn" data-act="imprimir">${ic("imprimir")}Imprimir</button></div></header>
+    ${S.devAyuda ? viewDevAyuda(g) : ""}
+    ${viewDevImp(g)}
     <p class="dev-nota noprint">Las imágenes se guardan en este navegador y no se suben a Google Sheets, porque una planilla no admite archivos de ese tamaño. Los temas sí se guardan en la planilla.</p>
     <input type="file" id="devFile" accept="image/*" multiple hidden>
     ${n ? `<ol class="dev-lista">${tarjetas}</ol>` : `<div class="empty"><h2>Todavía no hay clases</h2><p>Cuando registres una clase, su tema aparece acá.</p></div>`}
   </section>`;
+}
+function viewDevAyuda(g){
+  const L = anepLinks(g);
+  return `<div class="dv-ayuda noprint"><ol class="pasosimp">
+    <li><span class="anp-n">1</span><div><b>Abrí la pestaña Desarrollo en ANEP</b><p>${L ? `<a href="${esc(L.desarrollo)}" target="_blank" rel="noopener">Abrirla ahora ↗</a>` : "Portafolio Docente → tu grupo → Desarrollo."}</p></div></li>
+    <li><span class="anp-n">2</span><div><b>Tocá el marcador</b><p>En «⬇ De esta pantalla a la Libreta» elegí el rango de fechas y tocá «Leer el desarrollo».</p></div></li>
+    <li><span class="anp-n">3</span><div><b>Abrilo en la Libreta</b><p>Tocá «Abrir en la Libreta»: llegan las clases para revisar y apretás «Traer».</p></div></li></ol>
+    <div class="row"><button class="btn sm" data-imp-act="pegar">Pegar lo copiado en ANEP</button><span class="muted">Solo si usaste «Copiar» en el marcador. ¿Primera vez? <a href="anep.html" target="_blank" rel="noopener">Instalá el marcador ↗</a></span></div>
+    <details><summary class="muted">Si no se pega solo</summary><textarea class="field imptxt" data-imp="txt" rows="3" placeholder="Pegá acá (Ctrl+V) lo que copió el marcador"></textarea></details></div>`;
 }
 async function llenarImgsDev(g){
   urlsDev.forEach(u => URL.revokeObjectURL(u)); urlsDev = [];
@@ -907,6 +934,7 @@ async function llenarImgsDev(g){
 document.addEventListener("click", async ev => {
   const t = ev.target.closest("[data-dev-act]"), g = grupo(); if (!t || !g) return;
   const a = t.dataset.devAct;
+  if (a === "ayudaAnep") { S.devAyuda = !S.devAyuda; render(); return; }
   if (a === "add") { S.devF = t.dataset.f; const inp = $("#devFile"); inp.value = ""; inp.click(); return; }
   if (a === "ver") { window.open(t.dataset.u, "_blank", "noopener"); return; }
   if (a === "del") { if (!confirm("¿Quitar esta imagen de la clase? No se puede deshacer.")) return;
@@ -922,6 +950,63 @@ document.addEventListener("change", async ev => {
   await llenarImgsDev(g);
   if (ok) toast(ok === 1 ? "Imagen agregada a la clase." : ok + " imágenes agregadas a la clase.");
 });
+
+/* ---------- traer el desarrollo desde ANEP (pestaña Desarrollo del Portafolio) ----------
+   Paquete «LIBRETA-ANEP {tipo: "desarrollo-anep", desde, hasta, filas: [{ fecha, horas, texto, html, dictado }]}».
+   Completa el tema de las clases que no lo tienen y crea las que falten; un tema distinto se reemplaza solo si se pide. */
+const normTema = t => sinAcentos(String(t || "")).replace(/\s+/g, " ").trim();
+function temaDeAnep(x){
+  const d = document.createElement("div"); d.innerHTML = limpiarHtml(x.html || "");
+  let plano = textoPlano(d); if (!plano) plano = String(x.texto || "").trim();
+  const html = d.innerHTML;
+  return { plano, html: plano && /<(b|i|u|a|ul|ol|li|span)[ >]/.test(html) ? html : "" };
+}
+function planDesarrollo(g, p){
+  return (p.filas || []).filter(x => /^\d{4}-\d{2}-\d{2}$/.test(x.fecha)).sort((a, b) => a.fecha < b.fecha ? -1 : a.fecha > b.fecha ? 1 : 0).map(x => {
+    const c = S.clases[x.fecha], tema = temaDeAnep(x), actual = temaDe(c);
+    const estado = !c ? "nueva" : !actual ? "vacia" : normTema(actual) === normTema(tema.plano) ? "igual" : "distinta";
+    return { f: x.fecha, horas: Number(x.horas) >= 1 && Number(x.horas) <= 8 ? Number(x.horas) : null, dictado: x.dictado !== false, tema, actual, estado };
+  });
+}
+const devAplicable = (d, im) => !!d.tema.plano && d.estado !== "igual" && (d.estado !== "distinta" || im.pisar);
+function aplicarDesarrollo(g){
+  const im = S.imp; let nuevas = 0, temas = 0;
+  for (const d of planDesarrollo(g, im.p)) {
+    if (!im.sel[d.f] || !devAplicable(d, im)) continue;
+    let c = S.clases[d.f];
+    if (!c) { c = S.clases[d.f] = { fecha: d.f, tema: "", horas: d.horas || horasGrupo(g), valores: {} }; nuevas++; }
+    c.tema = d.tema.plano; if (d.tema.html) c.temaHtml = d.tema.html; else delete c.temaHtml;
+    temas++; saveClaseSoon(d.f);
+  }
+  S.imp = { dev: true, hecho: temas ? `Listo: ${temas === 1 ? "1 clase" : temas + " clases"} con el tema de ANEP${nuevas ? ` (${nuevas === 1 ? "1 nueva" : nuevas + " nuevas"})` : ""}. Se guarda solo en la planilla.` : "No había nada para cambiar." };
+  S.tab = "desarrollo"; render();
+}
+function viewDevImp(g){
+  const im = S.imp || {};
+  if (im.err && S.tab === "desarrollo") return `<div id="devImp"><p class="migmsg mal" role="status">${esc(im.err)} <button class="rs-link" data-imp-act="borrar">Cerrar</button></p></div>`;
+  if (im.dev && im.hecho) return `<div id="devImp"><p class="migmsg ok" role="status">${esc(im.hecho)} <button class="rs-link" data-imp-act="borrar">Cerrar</button></p></div>`;
+  if (!im.p || im.p.tipo !== "desarrollo-anep") return "";
+  if (im.gid !== g.id) prepImp(g);
+  const p = im.p, pl = planDesarrollo(g, p), n = e => pl.filter(d => d.estado === e).length;
+  const elegidas = pl.filter(d => im.sel[d.f] && devAplicable(d, im)), nNuevas = elegidas.filter(d => d.estado === "nueva").length;
+  const EST = { nueva: "Clase nueva", vacia: "Completa el tema", distinta: "Tema distinto", igual: "Ya está igual" };
+  const filas = pl.map(d => { const ap = devAplicable(d, im);
+    return `<tr class="${ap ? "" : "dv-off"}"><td>${d.tema.plano && d.estado !== "igual" ? `<input type="checkbox" data-imp="sel" data-f="${d.f}"${im.sel[d.f] && ap ? " checked" : ""}${ap ? "" : " disabled"} aria-label="Traer el ${esc(fmtDate(d.f))}">` : ""}</td>
+      <td class="name">${esc(fmtDate(d.f))}<div class="muted">${d.horas ? d.horas + " h" : ""}${d.dictado ? "" : " · no dictada"}</div></td>
+      <td><span class="dv-est ${d.estado}">${EST[d.estado]}</span></td>
+      <td class="dv-txt"><div class="dv-t">${d.tema.plano ? esc(d.tema.plano) : `<span class="muted">Sin texto en ANEP</span>`}</div>${d.estado === "distinta" ? `<div class="dv-ant"><b>En la libreta:</b> ${esc(d.actual)}</div>` : ""}</td></tr>`; }).join("");
+  return `<section class="dv-imp" id="devImp" aria-labelledby="dvTit">
+    <header><div><h3 id="dvTit">Desarrollo traído de ANEP</h3>
+      <p class="muted">${p.desde ? `Del ${esc(fmtDate(p.desde))} al ${esc(fmtDate(p.hasta || p.desde))}` : "Rango completo"}${p.asignatura ? ` · ${esc(p.asignatura)}` : ""}: ${pl.length === 1 ? "1 clase" : pl.length + " clases"} en ANEP.</p></div>
+      <button class="btn sm ghost" data-imp-act="borrar">Descartar</button></header>
+    <div class="dv-cnt">${[["nueva", "nuevas en la libreta"], ["vacia", "completan el tema"], ["distinta", "con tema distinto"], ["igual", "ya están iguales"]].map(([e, t]) => `<span><b>${n(e)}</b> ${t}</span>`).join("")}</div>
+    ${pl.length ? `<div class="row dv-sel"><button class="btn sm" data-imp-act="devTodas">Marcar todas</button><button class="btn sm" data-imp-act="devNinguna">Desmarcar todas</button>${n("nueva") ? `<button class="btn sm" data-imp-act="devSinNuevas">Solo clases que ya están en la libreta</button>` : ""}</div>
+    <div class="sheet"><table class="sum impt dv-tab"><thead><tr><th></th><th class="name">Clase</th><th>En la libreta</th><th class="dv-txt">Tema en ANEP</th></tr></thead><tbody>${filas}</tbody></table></div>` : `<p class="muted">ANEP no tiene clases cargadas en ese rango.</p>`}
+    ${n("distinta") ? `<label class="chk"><input type="checkbox" data-imp="pisar"${im.pisar ? " checked" : ""}> Reemplazar también ${n("distinta") === 1 ? "el tema distinto" : "los " + n("distinta") + " temas distintos"} (se pierde lo que escribiste en la libreta)</label>` : ""}
+    ${n("nueva") ? `<p class="muted">Las clases nuevas se crean con el tema y las horas de ANEP, sin asistencia. La asistencia la podés traer después con «Leer faltas».</p>` : ""}
+    <div class="row"><button class="btn primary" data-imp-act="aplicarDev"${elegidas.length ? "" : " disabled"}>Traer ${elegidas.length === 1 ? "1 clase" : elegidas.length + " clases"}${nNuevas ? ` (${nNuevas} nueva${nNuevas === 1 ? "" : "s"})` : ""}</button></div>
+  </section>`;
+}
 
 /* ---------- vista: clase del día ---------- */
 function viewClase(g){
@@ -1651,10 +1736,10 @@ function emparejarAnep(g, nombres){ // nombre de ANEP → id del estudiante, sol
   return res.map(id => id && usos[id] === 1 ? id : null);
 }
 function leerPaqAnep(txt){
-  const m = /LIBRETA-ANEP\s*(\{[\s\S]*\})/.exec(String(txt || "")); if (!m) return { error: "Eso no es lo que copia el marcador en ANEP. En el Registro de inasistencias o en «Cerrar promedios», tocá el marcador 📒 y usá «Copiar para la Libreta»." };
+  const m = /LIBRETA-ANEP\s*(\{[\s\S]*\})/.exec(String(txt || "")); if (!m) return { error: "Eso no es lo que copia el marcador en ANEP. En el Registro de inasistencias, en «Cerrar promedios» o en la pestaña Desarrollo, tocá el marcador 📒 y usá «Copiar»." };
   let p; try { p = JSON.parse(m[1]); } catch(e) { return { error: "Lo pegado está incompleto. Copialo de nuevo en ANEP." }; }
   if (!p || p.app !== "libreta-anep") return { error: "Lo pegado no es de la Libreta." };
-  if (p.tipo !== "faltas" && p.tipo !== "fictas") return { error: "Ese paquete es para llevar a ANEP (se completa allá con el marcador), no para traer." };
+  if (p.tipo !== "faltas" && p.tipo !== "fictas" && p.tipo !== "desarrollo-anep") return { error: "Ese paquete es para llevar a ANEP (se completa allá con el marcador), no para traer." };
   return { p };
 }
 const nomEst = (g, sid) => (activos(g).find(e => e.id === sid) || {}).nombre || "";
@@ -1692,11 +1777,13 @@ function cargarImp(g, txt){
   if (r.error) { S.imp = { err: r.error }; render(); return; }
   S.imp = { p: r.p, pisar: false };
   prepImp(g);
+  if (r.p.tipo === "desarrollo-anep") { S.tab = "desarrollo"; render(); const d = $("#devImp"); if (d) d.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
   render(); const el = $("#impPaso"); if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 function prepImp(g){ // fechas tildadas por defecto: las que tienen faltas de este grupo
   const im = S.imp; im.gid = g.id; im.horas = horasGrupo(g); im.sel = {};
   if (im.p.tipo === "faltas") { const pl = planFaltas(g, im.p, im); if (!pl.error) pl.fechas.forEach(d => { im.sel[d.f] = d.nf > 0; }); }
+  if (im.p.tipo === "desarrollo-anep") planDesarrollo(g, im.p).forEach(d => { im.sel[d.f] = d.dictado && !!d.tema.plano && d.estado !== "igual"; });
 }
 function aplicarFaltas(g){
   const im = S.imp, pl = planFaltas(g, im.p, im); if (pl.error) return;
@@ -1721,10 +1808,11 @@ function planFictas(g, p){
 function viewTraer(g){
   if (S.imp && S.imp.p && S.imp.gid !== g.id) prepImp(g);
   const im = S.imp || {};
+  if ((im.p && im.p.tipo === "desarrollo-anep") || im.dev) return `<div class="anp-traer" id="impPaso"><p class="migmsg ok">${im.hecho ? esc(im.hecho) : "Lo que trajiste es el desarrollo de las clases."} Revisalo en la pestaña Desarrollo.</p><div class="row"><button class="btn primary" data-act="tab" data-t="desarrollo">Ir a Desarrollo</button></div></div>`;
   const intro = im.p ? "" : `<ol class="pasosimp">
       <li><span class="anp-n">1</span><div><b>Instalá el marcador</b><p>Una sola vez: <a href="anep.html" target="_blank" rel="noopener">«📒 Migrar desde la Libreta» ↗</a> en la barra de marcadores de Chrome.</p></div></li>
-      <li><span class="anp-n">2</span><div><b>Abrí la pantalla en ANEP</b><p><b>«Pasaje de Lista»</b> para las faltas de cada día, o <b>Calificaciones → Cerrar promedios</b> para el total de fictas.</p></div></li>
-      <li><span class="anp-n">3</span><div><b>Tocá el marcador y leé</b><p>En el cuadro, parte «⬇ De esta pantalla a la Libreta»: «Leer faltas» o «Leer el total de faltas».</p></div></li>
+      <li><span class="anp-n">2</span><div><b>Abrí la pantalla en ANEP</b><p><b>«Pasaje de Lista»</b> para las faltas de cada día, <b>Calificaciones → Cerrar promedios</b> para el total de fictas, o la pestaña <b>Desarrollo</b> para los temas de las clases.</p></div></li>
+      <li><span class="anp-n">3</span><div><b>Tocá el marcador y leé</b><p>En el cuadro, parte «⬇ De esta pantalla a la Libreta»: «Leer faltas», «Leer el total de faltas» o «Leer el desarrollo».</p></div></li>
       <li><span class="anp-n">4</span><div><b>Abrilo en la Libreta</b><p>Tocá «Abrir en la Libreta»: llegan los datos para revisar y apretás «Traer».</p></div></li></ol>`;
   const pegar = im.p ? "" : `<div class="row"><button class="btn" data-imp-act="pegar">Pegar lo copiado en ANEP</button><span class="muted">Solo si en el marcador usaste «Copiar» en vez de «Abrir en la Libreta».</span></div>
     <details><summary class="muted">Si no se pega solo</summary><textarea class="field imptxt" data-imp="txt" rows="3" placeholder="Pegá acá (Ctrl+V) lo que copió el marcador"></textarea></details>`;
@@ -1773,6 +1861,9 @@ document.addEventListener("click", async ev => {
   if (a === "pegar") { let txt = ""; try { txt = await navigator.clipboard.readText(); } catch(e) { S.imp = { err: "El navegador no dejó leer lo copiado: pegalo en el recuadro «Si no se pega solo»." }; render(); return; } cargarImp(g, txt); return; }
   if (a === "borrar") { S.imp = null; render(); return; }
   if (a === "aplicar") { aplicarFaltas(g); return; }
+  if (a === "aplicarDev") { aplicarDesarrollo(g); return; }
+  if (a === "devTodas" || a === "devNinguna" || a === "devSinNuevas") { const im = S.imp; if (!im || !im.p) return;
+    planDesarrollo(g, im.p).forEach(d => { im.sel[d.f] = a === "devTodas" ? true : a === "devNinguna" ? false : d.estado !== "nueva" && im.sel[d.f]; }); render(); return; }
   if (a === "fictas") { const pl = planFictas(g, S.imp.p); g.anepFictas = { obtenido: S.imp.p.obtenido || "", v: pl.v }; saveGrupoSoon(); S.imp = { hecho: `Listo: total de ANEP de ${Object.keys(pl.v).length} estudiantes. Está en el Resumen, columna «Fictas ANEP».` }; render(); return; }
   if (a === "sinFictas") { delete g.anepFictas; saveGrupoSoon(); render(); return; }
 });
