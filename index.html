@@ -88,7 +88,8 @@ header.top{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;justify-
 .field{border:1px solid var(--line);background:var(--paper);padding:7px 10px;border-radius:var(--r);min-width:0}
 select.field{padding-right:28px}
  
-.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);overflow-x:auto}
+.tabs{display:flex;flex-wrap:wrap;gap:0 4px;border-bottom:1px solid var(--line)}
+@media (max-width:700px){.tabs{gap:0}.tab{padding:9px 10px;font-size:.92rem}}
 .tab{display:inline-flex;align-items:center;gap:7px;transition:color .15s;border:0;background:none;padding:10px 14px;border-bottom:3px solid transparent;color:var(--muted);font-weight:700;white-space:nowrap}
 .tab:hover{color:var(--ink)}
 .tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent)}
@@ -301,6 +302,33 @@ tr.flash td{animation:flash 1.6s ease-out}
 .dev-lista .dev-card{border-left:5px solid hsl(var(--h, 220) 55% var(--mc-dot))}
 .dev-fecha b{color:hsl(var(--h, 220) 50% var(--mc-tx))}
 
+/* ---- Calificaciones ---- */
+.cal{display:grid;gap:16px}
+.cal-head{display:flex;flex-wrap:wrap;gap:12px 20px;justify-content:space-between;align-items:flex-start}
+.cal-head h2{margin:0 0 2px}.cal-head p{margin:0;font-size:.9rem}.cal-head .rs-seg{margin-left:0}
+.cal-tools{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.cal-chip[style]{background:hsl(var(--h) var(--mc-s) var(--mc-bg));border-color:hsl(var(--h) calc(var(--mc-s) - 15%) var(--mc-bd));color:hsl(var(--h) 55% var(--mc-tx))}
+.cal-chip[style][aria-pressed="true"]{background:hsl(var(--h) 58% var(--mc-sel));border-color:hsl(var(--h) 58% var(--mc-sel));color:var(--mc-sel-ink)}
+.cal-nueva{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:flex-end;background:var(--soft);border-radius:var(--r);padding:10px 14px}
+.cal-nueva>b{align-self:center;margin-right:4px}
+.cal-nueva label{display:inline-flex;flex-direction:column;gap:3px;font-size:.82rem;color:var(--muted)}.cal-nueva .field{color:var(--ink)}
+.cal-tab thead th.cal-g{text-align:center;color:hsl(var(--h) 50% var(--mc-tx));background:hsl(var(--h) var(--mc-s) var(--mc-bg));box-shadow:inset 0 -2px 0 hsl(var(--h) 55% var(--mc-dot))}
+.cal-tab thead tr:nth-child(2) th{top:34px}
+.cal-ev{text-align:center;min-width:74px}
+.cal-ev span{display:block;text-transform:none;letter-spacing:0;font-weight:600;color:var(--ink)}
+.cal-f{border:0;background:none;padding:0;font:inherit;color:hsl(var(--h) 50% var(--mc-tx));cursor:pointer;text-decoration:underline dotted}
+.cal-tab .cal-in{width:3.6em;text-align:center}
+.cal-tab td.name,.cal .migt td.name{white-space:nowrap}
+.cal-pcol{background:var(--soft);min-width:84px;text-align:center}
+.cal-n{font-family:var(--f-display);font-size:1.15rem;font-weight:700}.cal-n.bad{color:var(--bad)}
+.cal-dec{margin-left:6px;font-size:.78rem;color:var(--muted)}
+.cal-bim td{text-align:center}.cal-bim td .niv{margin-top:4px;font-size:.72rem}
+.cal-bim tfoot th,.cal-bim tfoot td{border-top:2px solid var(--line);font-weight:700}
+.cal-copia{align-items:center;gap:10px}.cal-copia .migmsg{margin:0}
+.cal-pie{margin:0;font-size:.86rem}
+.cal .migt textarea{width:100%;box-sizing:border-box;resize:vertical;height:3.4em;font:inherit;font-size:.9rem;padding:5px 8px}.cal .migt textarea.auto{color:var(--muted);font-style:italic}
+@media print{.cal .rs-seg,.cal-nueva,.cal-copia{display:none}}
+
 /* ---- Desarrollo ---- */
 .dev{display:grid;gap:16px}
 .dev-head{display:flex;flex-wrap:wrap;gap:12px 20px;justify-content:space-between;align-items:flex-start}
@@ -356,6 +384,7 @@ tr.flash td{animation:flash 1.6s ease-out}
 <svg hidden style="display:none" xmlns="http://www.w3.org/2000/svg">
 <symbol id="i-libreta" viewBox="0 0 24 24"><path d="M6 3h11a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6z"/><path d="M6 3v18M3 7h3M3 12h3M3 17h3M10 8h5M10 12h5"/></symbol>
 <symbol id="i-dia" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M9 15l2 2 4-4"/></symbol>
+<symbol id="i-calif" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13l2 2 4-4"/></symbol>
 <symbol id="i-resumen" viewBox="0 0 24 24"><path d="M4 20V4M4 20h16M8 16v-5M12 16V8M16 16v-3"/></symbol>
 <symbol id="i-gente" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/></symbol>
 <symbol id="i-mas" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
@@ -370,7 +399,7 @@ tr.flash td{animation:flash 1.6s ease-out}
 <symbol id="i-luna" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></symbol>
 </svg>
   <header class="top">
-    <div class="brand"><span class="logo"><svg class="ic" aria-hidden="true"><use href="#i-libreta"/></svg></span><h1>Libreta de Clase</h1><small class="ver" title="Versión de la página">v22 · 30/11</small><small id="groupLabel">Cargando…</small></div>
+    <div class="brand"><span class="logo"><svg class="ic" aria-hidden="true"><use href="#i-libreta"/></svg></span><h1>Libreta de Clase</h1><small class="ver" title="Versión de la página">v23 · 30/11</small><small id="groupLabel">Cargando…</small></div>
     <div class="groupbar">
       <select id="groupSel" class="field" aria-label="Grupo"></select>
       <button class="btn" id="newGroupBtn"><svg class="ic" aria-hidden="true"><use href="#i-mas"/></svg>Grupo</button>
@@ -400,6 +429,7 @@ tr.flash td{animation:flash 1.6s ease-out}
   <nav class="tabs" role="tablist">
     <button class="tab" role="tab" data-tab="clase" aria-selected="true"><svg class="ic" aria-hidden="true"><use href="#i-dia"/></svg>Clase del día</button>
     <button class="tab" role="tab" data-tab="resumen" aria-selected="false"><svg class="ic" aria-hidden="true"><use href="#i-resumen"/></svg>Resumen del grupo</button>
+    <button class="tab" role="tab" data-tab="calif" aria-selected="false"><svg class="ic" aria-hidden="true"><use href="#i-calif"/></svg>Calificaciones</button>
     <button class="tab" role="tab" data-tab="desarrollo" aria-selected="false"><svg class="ic" aria-hidden="true"><use href="#i-recursos"/></svg>Desarrollo</button>
     <button class="tab" role="tab" data-tab="config" aria-selected="false"><svg class="ic" aria-hidden="true"><use href="#i-gente"/></svg>Estudiantes y columnas</button>
   </nav>
@@ -862,7 +892,7 @@ function render(){
     <button class="btn primary" id="reintentarBtn">${ic("refrescar")}Reintentar</button></div></div>`; return; }
   if (S.loading) { v.innerHTML = `<div class="panel"><div class="empty">Cargando tus datos guardados…</div></div>`; return; }
   if (!g) { v.innerHTML = `<div class="panel"><div class="empty"><h2>Todavía no hay grupos</h2><p>Creá un grupo con <b>+ Grupo</b>. Después cargás la lista de estudiantes pegándola o importando tu planilla de Excel.</p><button class="btn primary" data-act="newgroup">Crear el primer grupo</button>${Store.mode === "sheets" && Store.localTiene() ? `<p style="margin:8px 0 0">La planilla de Google Sheets está vacía, pero este navegador tiene datos guardados.</p><button class="btn" data-act="gsSubir">Copiar a Sheets lo guardado en este navegador</button>` : ""}${S.gsMsg ? `<p class="muted">${esc(S.gsMsg)}</p>` : ""}</div></div>${CAN_SHEETS && Store.mode !== "sheets" ? `<div style="height:18px"></div><div class="banner"><b>¿Ya tenés tus grupos en una planilla de Google Sheets?</b> Conectala acá abajo y aparecen solos. No hace falta crear ningún grupo.</div><div style="height:18px"></div>${viewSheets()}` : ""}`; return; }
-  v.innerHTML = S.tab === "clase" ? viewClase(g) : S.tab === "resumen" ? viewResumen(g) : S.tab === "desarrollo" ? viewDesarrollo(g) : viewConfig(g);
+  v.innerHTML = S.tab === "clase" ? viewClase(g) : S.tab === "resumen" ? viewResumen(g) : S.tab === "desarrollo" ? viewDesarrollo(g) : S.tab === "calif" ? viewCalif(g) : viewConfig(g);
   if (S.tab === "desarrollo") llenarImgsDev(g);
   if (S.tab === "clase") { updateStats(); const d = $(".dates"), b = d && d.querySelector('[aria-pressed="true"]'); if (b) { const m = b.closest(".dates-mes") || b; d.scrollTop = Math.max(0, (b.offsetTop - m.offsetTop > d.clientHeight - 40 ? b.offsetTop : m.offsetTop) - 2); } }
   if (S.tab === "config") pesosPct(g);
@@ -1025,6 +1055,147 @@ function viewDevImp(g){
     <div class="row"><button class="btn primary" data-imp-act="aplicarDev"${elegidas.length ? "" : " disabled"}>Traer ${elegidas.length === 1 ? "1 clase" : elegidas.length + " clases"}${nNuevas ? ` (${nNuevas} nueva${nNuevas === 1 ? "" : "s"})` : ""}</button></div>
   </section>`;
 }
+
+/* ---------- calificaciones: notas de cada evaluación, promedio por bimestre (períodos de ANEP) y cierre ----------
+   Las notas son las mismas de «Clase del día» (columna Nota y columnas del día de tipo nota); acá se ven y se editan juntas.
+   Los juicios del año van en g.juicios (como el cierre de siempre); los de cada bimestre, en g.juiciosPer[bimestre][estudiante]. */
+const BIMESTRES = [{ id: "b1", nombre: "Mar-Abr", meses: [1, 2, 3, 4] }, { id: "b2", nombre: "May-Jun-Jul", meses: [5, 6, 7] }, { id: "b3", nombre: "Ago-Set", meses: [8, 9] }, { id: "b4", nombre: "Oct-Nov", meses: [10, 11, 12] }];
+const bimDe = f => BIMESTRES.find(b => b.meses.includes(Number(String(f).slice(5, 7)))) || BIMESTRES[3];
+const tonoBim = b => TONO_MES[b.meses[0] === 1 ? 2 : b.meses[0] - 1];
+const numNota = v => { const n = Number(String(v ?? "").trim().replace(",", ".")); return n >= 1 && n <= NOTA_MAX ? n : null; };
+function promNotas(g, sid, fechas){ // promedio ponderado por categoría (como el «ponderado» del Resumen), solo en esas clases
+  let s = 0, sp = 0, cant = 0;
+  for (const k of catsNota(g)) {
+    const ns = fechas.map(f => numNota(valR(S.clases[f], sid, k))).filter(x => x !== null); if (!ns.length) continue;
+    cant += ns.length; const p = pesoNota(g, k); if (p > 0) { s += ns.reduce((a, b) => a + b, 0) / ns.length * p; sp += p; }
+  }
+  return { prom: sp ? s / sp : null, cant };
+}
+const calEstado = () => S.cal ||= { vista: "notas", per: null, cierre: null };
+const fechasDe = per => fechasOrden().filter(f => per === "todos" || per === "anual" || bimDe(f).id === per);
+function evalsDe(g, fechas){ // cada evaluación = una columna de nota en una clase (la columna Nota solo si tiene alguna nota ese día)
+  const est = activos(g), base = new Set((g.columnas || []).map(k => k.id)), out = [];
+  for (const f of fechas) { const c = S.clases[f];
+    for (const k of colsClase(g, c)) if (k.tipo === "nota" && (!base.has(k.id) || est.some(e => val(c, e.id, k.id) !== ""))) out.push({ f, k, dia: !base.has(k.id) }); }
+  return out;
+}
+const bimActual = () => { const conNota = fechasOrden().filter(f => catsNota(grupo()).some(k => activos(grupo()).some(e => numNota(valR(S.clases[f], e.id, k)) !== null)));
+  return bimDe(conNota[conNota.length - 1] || todayStr()).id; };
+const notaCelda = (p, chico) => p === null ? `<span class="muted">—</span>` : `<span class="cal-n ${p < APRUEBA ? "bad" : ""}">${notaAnep(p)}</span>${chico ? `<span class="cal-dec">${fmtN(Math.round(p * 10) / 10)}</span>` : ""}`;
+function viewCalif(g){
+  const st = calEstado(), est = activos(g);
+  if (!st.per) st.per = bimActual();
+  if (!st.cierre) st.cierre = bimDe(todayStr()).id;
+  const VISTAS = [["notas", "Notas"], ["bimestre", "Por bimestre"], ["cierre", "Cierre"]];
+  const cuerpo = st.vista === "bimestre" ? viewCalBim(g, est) : st.vista === "cierre" ? viewCalCierre(g, est) : viewCalNotas(g, est, st);
+  return `<section class="panel cal">
+    <header class="cal-head"><div><h2>Calificaciones de ${esc(g.nombre)}</h2>
+      <p class="muted">Las notas son las mismas que cargás en «Clase del día»; acá las ves y las editás todas juntas.</p></div>
+      <div class="rs-seg" role="group" aria-label="Vista">${VISTAS.map(([v, t]) => `<button data-cal-act="vista" data-v="${v}" aria-pressed="${st.vista === v}">${t}</button>`).join("")}</div></header>
+    ${est.length ? cuerpo : `<div class="empty">Este grupo no tiene estudiantes todavía.</div>`}
+  </section>`;
+}
+function viewCalNotas(g, est, st){
+  const fs = fechasDe(st.per), ev = evalsDe(g, fs);
+  const cuenta = b => evalsDe(g, fechasDe(b.id)).length;
+  const chips = [["todos", "Todo el año", evalsDe(g, fechasOrden()).length], ...BIMESTRES.map(b => [b.id, b.nombre, cuenta(b)])]
+    .map(([v, t, n]) => `<button class="chip cal-chip" data-cal-act="per" data-v="${v}" aria-pressed="${st.per === v}"${v !== "todos" ? ` style="--h:${tonoBim(BIMESTRES.find(b => b.id === v))}"` : ""}>${t} <span class="rs-cnt">${n}</span></button>`).join("");
+  const usados = new Set(["Escrito", "Oral", "Práctico", "Trabajo práctico", "Parcial"]); for (const f of fechasOrden()) for (const k of S.clases[f].extra || []) if (k.tipo === "nota") usados.add(k.nombre);
+  const fsNueva = fs.length ? fs : fechasOrden();
+  const nueva = fsNueva.length ? `<form class="cal-nueva noprint" id="calNueva"><b>Nueva evaluación</b>
+      <label>Clase <select class="field" id="calNF">${[...fsNueva].reverse().map(f => `<option value="${f}">${esc(fmtDate(f))}</option>`).join("")}</select></label>
+      <label>Nombre <input class="field" id="calNN" list="calNL" placeholder="Ej.: Escrito" required maxlength="40"></label>
+      <datalist id="calNL">${[...usados].map(n => `<option value="${esc(n)}">`).join("")}</datalist>
+      <button class="btn sm primary">${ic("mas")}Agregar</button></form>` : "";
+  let tabla;
+  if (!ev.length) tabla = `<div class="empty"><h3>No hay notas ${st.per === "todos" ? "todavía" : "en " + esc(BIMESTRES.find(b => b.id === st.per).nombre)}</h3><p>Agregá una evaluación arriba o desde «Clase del día».</p></div>`;
+  else {
+    const grupos = []; for (const x of ev) { const b = bimDe(x.f); let gr = grupos[grupos.length - 1]; if (!gr || gr.b !== b) grupos.push(gr = { b, n: 0 }); gr.n++; }
+    const h1 = `<tr><th class="name" rowspan="2">Estudiante</th>${grupos.map(gr => `<th colspan="${gr.n}" class="cal-g" style="--h:${tonoBim(gr.b)}">${esc(gr.b.nombre)}</th>`).join("")}<th rowspan="2" class="cal-pcol">Promedio<br><span class="rs-hint">${st.per === "todos" ? "del año" : "del bimestre"}</span></th></tr>`;
+    const h2 = `<tr>${ev.map(x => `<th class="cal-ev" style="--h:${tonoMes(x.f)}"><button class="cal-f" data-act="pick" data-f="${x.f}" title="Abrir la clase">${esc(fmtDate(x.f))}</button><span>${esc(x.k.nombre)}</span></th>`).join("")}</tr>`;
+    const filas = est.map((e, i) => { const p = promNotas(g, e.id, fs).prom;
+      return `<tr><td class="name"><span class="idx">${i + 1}</span><button class="nm" data-act="ficha" data-sid="${esc(e.id)}">${esc(e.nombre)}</button></td>${ev.map((x, j) => { const v = val(S.clases[x.f], e.id, x.k.id), n = numNota(v);
+        return `<td class="c"><input class="cellin cal-in${n === null ? "" : n >= APRUEBA ? " aprob" : " ape"}" inputmode="decimal" data-f="${x.f}" data-k="${esc(x.k.id)}" data-s="${esc(e.id)}" data-i="${i}" data-j="${j}" value="${esc(v)}" aria-label="${esc(x.k.nombre)} del ${esc(fmtDate(x.f))} de ${esc(e.nombre)}"></td>`; }).join("")}
+        <td class="cal-pcol" id="calp-${esc(e.id)}">${notaCelda(p, true)}</td></tr>`; }).join("");
+    tabla = `<div class="sheet"><table class="sum cal-tab"><thead>${h1}${h2}</thead><tbody>${filas}</tbody></table></div>`;
+  }
+  return `<div class="cal-tools"><div class="rs-chips" role="group" aria-label="Período">${chips}</div></div>${nueva}${tabla}
+    <p class="muted cal-pie">Notas de 1 a ${NOTA_MAX}; con ${APRUEBA} o más aprueba. El promedio pondera cada tipo de evaluación según «Estudiantes y columnas → Ponderación». Enter baja al estudiante siguiente.</p>`;
+}
+function viewCalBim(g, est){
+  const todas = fechasOrden(), cols = BIMESTRES.map(b => ({ b, fs: todas.filter(f => bimDe(f) === b) }));
+  const datos = est.map(e => ({ e, ps: cols.map(c => promNotas(g, e.id, c.fs)), an: promNotas(g, e.id, todas) }));
+  const media = arr => { const v = arr.filter(x => x !== null); return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null; };
+  const celda = x => `<td title="${x.cant ? x.cant + (x.cant === 1 ? " nota" : " notas") : "Sin notas"}">${notaCelda(x.prom, true)}${x.prom !== null ? `<div><span class="niv ${nivelAvance(x.prom)[2]}">${esc(nivelAvance(x.prom)[1].replace("Avance ", ""))}</span></div>` : ""}</td>`;
+  return `<div class="sheet"><table class="sum cal-tab cal-bim"><thead><tr><th class="name">Estudiante</th>${cols.map(c => `<th class="cal-g" style="--h:${tonoBim(c.b)}">${esc(c.b.nombre)}<br><span class="rs-hint">${c.fs.length} ${c.fs.length === 1 ? "clase" : "clases"}</span></th>`).join("")}<th class="cal-pcol">Nota final<br><span class="rs-hint">todo el año</span></th></tr></thead>
+    <tbody>${datos.map((d, i) => `<tr><td class="name"><span class="idx">${i + 1}</span><button class="nm" data-act="ficha" data-sid="${esc(d.e.id)}">${esc(d.e.nombre)}</button></td>${d.ps.map(celda).join("")}<td class="cal-pcol">${notaCelda(d.an.prom, true)}</td></tr>`).join("")}</tbody>
+    <tfoot><tr><th class="name">Promedio del grupo</th>${cols.map((c, j) => `<td>${notaCelda(media(datos.map(d => d.ps[j].prom)), true)}</td>`).join("")}<td class="cal-pcol">${notaCelda(media(datos.map(d => d.an.prom)), true)}</td></tr></tfoot></table></div>
+    <p class="muted cal-pie">Cada bimestre es un período de ANEP (Mar-Abr, May-Jun-Jul, Ago-Set, Oct-Nov; diciembre cuenta en Oct-Nov). El número grande es la calificación entera que pide ANEP y el chico, el promedio exacto. La nota final es el promedio ponderado de todas las notas del año, igual que el cierre de siempre.</p>`;
+}
+const juicioCal = (g, per, sid) => ((per === "anual" ? g.juicios : ((g.juiciosPer || {})[per] || {})) || {})[sid] || "";
+function viewCalCierre(g, est){
+  const st = calEstado(), per = st.cierre, fs = fechasDe(per), b = BIMESTRES.find(x => x.id === per);
+  const nombre = b ? b.nombre : "Nota final del año", L = anepLinks(g);
+  const filas = est.map((e, i) => { const p = promNotas(g, e.id, fs).prom, tiene = p !== null, man = juicioCal(g, per, e.id).trim(), auto = juicioAuto(p), niv = tiene ? nivelAvance(p) : null;
+    return `<tr><td class="name"><span class="idx">${i + 1}</span>${esc(e.nombre)}</td><td>${tiene ? fmtN(Math.round(p * 10) / 10) : "—"}</td><td>${tiene ? `<b class="sit ${sit(notaAnep(p))}">${notaAnep(p)}</b>` : "—"}</td><td>${niv ? `<span class="niv ${niv[2]}">${esc(niv[1])}</span>` : "—"}</td>
+      <td class="jc"><textarea class="field${man ? "" : " auto"}" rows="2" data-cal="juicio" data-per="${per}" data-sid="${esc(e.id)}" data-auto="${esc(auto)}" maxlength="1000" placeholder="${tiene ? "" : "Sin notas en este período"}" aria-label="Juicio de ${esc(e.nombre)}">${esc(man || auto)}</textarea>${man ? `<button class="btn sm ghost" data-cal-act="auto" data-per="${per}" data-sid="${esc(e.id)}" title="Volver al juicio del nivel de avance">↺ Automático</button>` : ""}</td></tr>`; }).join("");
+  const opts = [...BIMESTRES.map(x => [x.id, x.nombre]), ["anual", "Nota final del año"]].map(([v, t]) => `<button class="chip cal-chip" data-cal-act="cierre" data-v="${v}" aria-pressed="${per === v}"${v !== "anual" ? ` style="--h:${tonoBim(BIMESTRES.find(y => y.id === v))}"` : ""}>${t}</button>`).join("");
+  const m = st.msg;
+  return `<div class="cal-tools"><span class="muted">Qué cerrás:</span><div class="rs-chips" role="group" aria-label="Período a cerrar">${opts}</div></div>
+    <div class="sheet"><table class="sum migt"><thead><tr><th class="name">Estudiante</th><th>Promedio</th><th title="Promedio redondeado a entero, como lo pide ANEP">Calificación</th><th>Nivel de avance</th><th class="jc">Juicio conceptual · ${esc(nombre)}</th></tr></thead><tbody>${filas}</tbody></table></div>
+    <div class="row cal-copia"><button class="btn primary" data-cal-act="copiar">${ic("subir")}Copiar el cierre de ${esc(nombre)} para ANEP</button>
+      ${m ? `<span class="migmsg ${m.mal ? "mal" : "ok"}" role="status">${esc(m.txt)}${m.mal ? "" : ` Ahora ${L ? `<a href="${esc(L.cierre)}" target="_blank" rel="noopener">abrí «Cerrar promedios» ↗</a>` : "abrí «Cerrar promedios»"}, desplegá la columna ${b ? esc(b.nombre) : "Calificación Final"} y tocá el marcador <b>📒</b>.`}</span>` : ""}</div>
+    <p class="muted cal-pie">El juicio se genera solo según la calificación (9 y 10 Avance Destacado … 1 y 2 Avance Mínimo) y se ve en gris mientras sea automático. Si lo cambiás, queda tu texto, guardado aparte para cada período; con «↺ Automático» o borrándolo vuelve el del nivel.</p>`;
+}
+async function copiarCierreCal(g){
+  const st = calEstado(), per = st.cierre, fs = fechasDe(per), b = BIMESTRES.find(x => x.id === per);
+  const filas = activos(g).map(e => { const p = promNotas(g, e.id, fs).prom; return { nombre: e.nombre, nota: p === null ? "" : notaAnep(p), juicio: juicioCal(g, per, e.id).trim() || juicioAuto(p) }; }).filter(x => x.nota !== "" || x.juicio);
+  if (!filas.length) { st.msg = { mal: true, txt: "No hay notas en ese período para copiar." }; render(); return; }
+  const txt = "LIBRETA-ANEP " + JSON.stringify({ app: "libreta-anep", v: 1, tipo: "cierre", grupo: g.nombre, promedio: b ? b.nombre : "final", filas });
+  let ok = false;
+  try { await navigator.clipboard.writeText(txt); ok = true; } catch (e) { const ta = document.createElement("textarea"); ta.value = txt; document.body.appendChild(ta); ta.select(); try { ok = document.execCommand("copy"); } catch (e2) {} ta.remove(); }
+  st.msg = ok ? { txt: `Copiado: ${filas.length} ${filas.length === 1 ? "estudiante" : "estudiantes"} con calificación y juicio.` } : { mal: true, txt: "El navegador no dejó copiar. Probá de nuevo." };
+  render(); if (ok) toast("Copiado para ANEP");
+}
+document.addEventListener("click", ev => {
+  const t = ev.target.closest("[data-cal-act]"), g = grupo(); if (!t || !g) return;
+  const st = calEstado(), a = t.dataset.calAct;
+  if (a === "vista") { st.vista = t.dataset.v; st.msg = null; render(); return; }
+  if (a === "per") { st.per = t.dataset.v; render(); return; }
+  if (a === "cierre") { st.cierre = t.dataset.v; st.msg = null; render(); return; }
+  if (a === "copiar") { copiarCierreCal(g); return; }
+  if (a === "auto") { const per = t.dataset.per; if (per === "anual") { if (g.juicios) delete g.juicios[t.dataset.sid]; } else if (g.juiciosPer && g.juiciosPer[per]) delete g.juiciosPer[per][t.dataset.sid]; saveGrupoSoon(); render(); }
+});
+document.addEventListener("submit", ev => {
+  if (ev.target.id !== "calNueva") return; ev.preventDefault();
+  const g = grupo(), f = $("#calNF").value, nombre = $("#calNN").value.replace(/\s+/g, " ").trim(), c = S.clases[f]; if (!g || !c || !nombre) return;
+  const k = { id: uid("x"), nombre, tipo: "nota" };
+  if (colsClase(g, c).some(x => colKey(x) === colKey(k))) { toast(`La clase del ${fmtDate(f)} ya tiene una columna «${nombre}»`); return; }
+  (c.extra ||= []).push(k); saveClaseSoon(f);
+  const st = calEstado(); if (st.per !== "todos" && bimDe(f).id !== st.per) st.per = bimDe(f).id;
+  render(); setTimeout(() => { const el = document.querySelector(`.cal-in[data-k="${k.id}"]`); if (el) el.focus(); }, 0);
+  toast(`Evaluación «${nombre}» agregada al ${fmtDate(f)}`);
+});
+document.addEventListener("input", ev => {
+  const t = ev.target, g = grupo(); if (!g) return;
+  if (t.classList.contains("cal-in")) {
+    const v = t.value.trim().replace(",", "."), n = Number(v), ok = v === "" || (Number.isFinite(n) && n >= 1 && n <= NOTA_MAX);
+    t.classList.toggle("bad", !ok); if (!ok) return;
+    const c = S.clases[t.dataset.f]; c.valores ||= {}; const vv = c.valores[t.dataset.s] ||= {};
+    if (v === "") delete vv[t.dataset.k]; else vv[t.dataset.k] = v; saveClaseSoon(t.dataset.f);
+    t.classList.toggle("aprob", v !== "" && n >= APRUEBA); t.classList.toggle("ape", v !== "" && n < APRUEBA);
+    const cel = document.getElementById("calp-" + t.dataset.s); if (cel) cel.innerHTML = notaCelda(promNotas(g, t.dataset.s, fechasDe(calEstado().per)).prom, true);
+    return;
+  }
+  if (t.dataset.cal === "juicio") { const per = t.dataset.per, sid = t.dataset.sid, v = t.value.trim(), auto = t.dataset.auto || "";
+    const box = per === "anual" ? (g.juicios ||= {}) : ((g.juiciosPer ||= {})[per] ||= {});
+    if (v && v !== auto) box[sid] = t.value; else delete box[sid];
+    t.classList.toggle("auto", !v || v === auto); saveGrupoSoon(); }
+});
+document.addEventListener("keydown", ev => { // Enter en una nota baja al estudiante siguiente (misma evaluación)
+  const t = ev.target; if (ev.key !== "Enter" || !t.classList || !t.classList.contains("cal-in")) return; ev.preventDefault();
+  const sig = document.querySelector(`.cal-in[data-i="${Number(t.dataset.i) + (ev.shiftKey ? -1 : 1)}"][data-j="${t.dataset.j}"]`); if (sig) { sig.focus(); sig.select(); }
+});
 
 /* ---------- vista: clase del día ---------- */
 function viewClase(g){
@@ -1704,7 +1875,7 @@ function viewMigrar(g){
     <div class="anp-grid">
     ${card(1, "", "Asistencia del día", "Horas de falta de una clase, para el Registro de inasistencias.", asis)}
     ${card(2, "", "Notas y tipo de evaluación", "Las notas de una clase con su tipo de actividad.", ev)}
-    ${card(3, "", "Juicios y cierre de promedios", "Promedio y juicio conceptual de cada estudiante.", ci)}
+    ${card(3, "", "Juicios y cierre de promedios", "Promedio y juicio de todo el año. Para cerrar un bimestre, usá la pestaña Calificaciones → Cierre.", ci)}
     ${card(4, "", "Desarrollo de las clases", "El tema de cada clase, para la pestaña Desarrollo.", viewDesarrolloMig(g))}</div>`;
   return `<section class="panel mig" id="migPanel">
     <header class="anp-head"><div><h2>ANEP · Portafolio Docente</h2><p class="muted">Pasá datos de la Libreta al Portafolio, o traé las faltas desde ANEP.</p></div>
