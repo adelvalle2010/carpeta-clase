@@ -1,56 +1,86 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ayuda · Libreta de Clase</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
 <style>
-:root{--bg:#f3f5f9;--paper:#fff;--ink:#1b2333;--muted:#5d6880;--line:#d9dfea;--accent:#2a4ea8;--info-soft:#e8e4f8;--warn-soft:#f8ecc9}
-@media (prefers-color-scheme:dark){:root{--bg:#11151e;--paper:#181e2a;--ink:#e6eaf3;--muted:#9aa5bd;--line:#2c3447;--accent:#8fb0ff;--info-soft:#2b2550;--warn-soft:#3a2f12}}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,sans-serif}
-main{max-width:780px;margin:24px auto;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:26px 30px}
-h1{margin:0 0 4px;font-size:1.6rem}h2{font-size:1.15rem;margin:30px 0 6px;padding-top:12px;border-top:1px solid var(--line)}h3{font-size:1.02rem;margin:18px 0 4px}a{color:var(--accent)}
-figure.tut{margin:10px 0 14px}figure.tut video{width:100%;border-radius:10px;border:1px solid var(--line);background:#000;display:block}figure.tut figcaption{font-size:.88rem;color:var(--muted);margin-top:5px}
-.vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin:8px 0 4px;padding:0;list-style:none}.vids a{display:grid;gap:4px;text-decoration:none;color:var(--ink);font-size:.9rem;font-weight:600}.vids img{width:100%;border-radius:8px;border:1px solid var(--line)}
-nav.indice{background:var(--info-soft);border-radius:10px;padding:10px 16px;margin:14px 0}nav.indice ol{margin:4px 0;padding-left:20px;columns:2;column-gap:28px}nav.indice li{margin:2px 0;break-inside:avoid}
-@media (max-width:600px){nav.indice ol{columns:1}}
-.bm{display:inline-block;margin:10px 0;padding:10px 18px;background:#2a4ea8;color:#fff;border-radius:8px;text-decoration:none;font-weight:700;cursor:grab}
-.nota{background:var(--warn-soft);border-radius:8px;padding:10px 14px}
-li{margin:4px 0}code{background:var(--info-soft);padding:1px 5px;border-radius:4px}small,.muted{color:var(--muted)}
-table{border-collapse:collapse;width:100%;font-size:.95rem}th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
-@media (max-width:600px){main{margin:0;border:0;border-radius:0;padding:18px 16px}}
-</style></head><body><main>
-<p class="muted" style="margin:0 0 6px"><a href="./">← Volver a la Libreta</a></p>
-<h1>📒 Ayuda de la Libreta de Clase</h1>
-<p class="muted">La <a href="./">Libreta de Clase</a> registra la asistencia, las notas, la conducta y el tema de cada clase, y lo guarda en tu planilla de Google Sheets. Con un marcador del navegador, además, pasa datos con el Portafolio Docente de ANEP en los dos sentidos.</p>
-<nav class="indice" aria-label="Contenido"><b>Contenido</b><ol>
-<li><a href="#video">Videos tutoriales</a></li>
-<li><a href="#clase">Clase del día</a></li>
-<li><a href="#resumen">Resumen del grupo</a></li>
-<li><a href="#calificaciones">Calificaciones</a></li>
-<li><a href="#desarrollo">Desarrollo</a></li>
-<li><a href="#bibliografia">Bibliografía</a></li>
-<li><a href="#config">Estudiantes y columnas</a></li>
-<li><a href="#anepvideo">Pasar datos con ANEP</a></li>
-<li><a href="#marcador">ANEP: instalar el marcador</a></li>
-<li><a href="#traer">ANEP: traer faltas y desarrollo</a></li>
-<li><a href="#llevar">ANEP: llevar datos al Portafolio</a></li>
-<li><a href="#nombres">Cómo empareja los nombres</a></li>
-<li><a href="#privacidad">Privacidad</a></li>
-</ol></nav>
-
-<h2 id="video">Videos tutoriales</h2>
-<p>Un video corto con voz para cada parte de la libreta. Tocá uno para ir a su sección.</p>
-<ul class="vids"><li><a href="#clase"><img src="tutoriales/1-clase.jpg" alt="" loading="lazy">1. Clase del día · 1:19</a></li><li><a href="#resumen"><img src="tutoriales/2-resumen.jpg" alt="" loading="lazy">2. Resumen del grupo · 1:01</a></li><li><a href="#calificaciones"><img src="tutoriales/3-calificaciones.jpg" alt="" loading="lazy">3. Calificaciones · 0:56</a></li><li><a href="#desarrollo"><img src="tutoriales/4-desarrollo.jpg" alt="" loading="lazy">4. Desarrollo · 0:52</a></li><li><a href="#bibliografia"><img src="tutoriales/5-bibliografia.jpg" alt="" loading="lazy">5. Bibliografía · 0:43</a></li><li><a href="#config"><img src="tutoriales/6-configuracion.jpg" alt="" loading="lazy">6. Estudiantes y columnas · 0:49</a></li><li><a href="#anepvideo"><img src="tutoriales/7-anep.jpg" alt="" loading="lazy">7. Pasar datos con ANEP · 0:57</a></li></ul>
+:root{--bg:#f4f6f8;--paper:#fff;--ink:#0f1b2d;--text:#3a4a5e;--muted:#64748b;--line:#d5dde5;--line2:#c3ced9;--teal:#0b6b66;--teal-soft:#e3f1ef;--pill:#e6eaef;--amber:#a15c07;--amber-soft:#fdf3e1;--navy:#0f1b2d}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 "IBM Plex Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--teal)}a:hover{color:var(--ink)}
+.top{position:sticky;top:0;z-index:20;height:76px;background:rgba(244,246,248,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top>div{max-width:1200px;margin:0 auto;height:100%;padding:0 28px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.marca{display:flex;align-items:center;gap:12px;font-weight:700;font-size:19px;color:var(--ink);text-decoration:none}.marca svg{color:var(--teal)}
+.marca small{font:500 13px "IBM Plex Mono",monospace;color:var(--teal);letter-spacing:.08em;text-transform:uppercase;margin-left:2px}
+.volver{font-weight:700;color:var(--ink);text-decoration:none;font-size:16px}.volver:hover{color:var(--teal)}
+.wrap{max-width:1200px;margin:0 auto;padding:0 28px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:56px}
+.side{position:sticky;top:100px;align-self:start;max-height:calc(100vh - 120px);overflow:auto;padding:36px 0 30px}
+.nav-g{font:500 12px "IBM Plex Mono",monospace;color:var(--teal);letter-spacing:.09em;text-transform:uppercase;margin:22px 0 6px}.nav-g:first-child{margin-top:0}
+.side ol{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.side a{display:flex;gap:10px;align-items:baseline;padding:7px 12px;border-radius:8px;color:var(--ink);text-decoration:none;font-size:15px;font-weight:500;line-height:1.3}
+.side a span{font:500 12px "IBM Plex Mono",monospace;color:var(--muted)}
+.side a:hover{background:var(--pill)}
+.side a.on{background:var(--navy);color:#fff}.side a.on span{color:#9fb3c8}
+.side a.sub{padding:4px 12px 6px 40px;font-size:13.5px;color:var(--text)}
+.menu-m{display:none}
+main{min-width:0;padding-bottom:80px}
+.hero{padding:56px 0 20px}
+.eyebrow{font:500 14px "IBM Plex Mono",monospace;color:var(--teal);letter-spacing:.08em;text-transform:uppercase;margin:0 0 14px}
+h1{font-size:clamp(34px,4.4vw,50px);line-height:1.06;letter-spacing:-.02em;color:var(--ink);margin:0 0 18px;font-weight:700;max-width:16ch}
+.hero .lead{max-width:62ch}
+.lead{font-size:17px;line-height:1.6;color:var(--text);margin:0 0 22px;max-width:68ch}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0;padding:0;list-style:none}.tags li{font:13px "IBM Plex Mono",monospace;color:var(--text);background:var(--pill);border-radius:999px;padding:5px 12px}
+.sec{padding:64px 0 8px;border-top:1px solid var(--line)}.hero+.sec{border-top:0}
+h2{font-size:clamp(28px,3.2vw,38px);line-height:1.15;letter-spacing:-.01em;color:var(--ink);margin:0 0 12px;font-weight:700}
+h3{font-size:19px;color:var(--ink);margin:24px 0 8px;font-weight:700}.card>h3:first-child{margin-top:0}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:26px 28px;margin:18px 0 0}
+.card ul,.card ol{margin:0;padding-left:20px}.card li{margin:6px 0}.card p{margin:0 0 12px}.card>*:last-child{margin-bottom:0}
+b,strong{color:var(--ink)}
+code{font:14px "IBM Plex Mono",monospace;background:var(--pill);color:var(--ink);padding:1px 6px;border-radius:5px}
+small,.muted{color:var(--muted)}
+.nota{background:var(--amber-soft);border:1px solid #f0d9ae;border-radius:12px;padding:12px 16px;color:#5b4310;margin:14px 0 0}
+li.nota{list-style:none;margin-left:-20px!important}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0 16px}th,td{border-bottom:1px solid var(--line);padding:10px 10px;text-align:left;vertical-align:top}th{font:500 12px "IBM Plex Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--line2)}
+.bm{display:inline-block;margin:6px 0;padding:12px 22px;background:var(--navy);color:#fff!important;border-radius:8px;text-decoration:none;font:600 15px "IBM Plex Mono",monospace;cursor:grab}
+#copiarBm{font:600 14px "IBM Plex Mono",monospace!important;background:#fff;border:1px solid var(--line2);border-radius:8px;padding:6px 14px!important;color:var(--ink)}
+details{margin:12px 0 0}summary{cursor:pointer;color:var(--ink);font-weight:600}
+figure.tut{margin:20px 0 0;background:var(--navy);border-radius:16px;overflow:hidden}
+figure.tut video{width:100%;display:block;background:#000;aspect-ratio:16/9}
+figure.tut figcaption{font:13px "IBM Plex Mono",monospace;color:#b7c4d3;padding:12px 18px}figure.tut figcaption a{color:#7fd1c7}
+.vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin:6px 0 0;padding:0;list-style:none}
+.vids a{display:grid;gap:8px;text-decoration:none;color:var(--ink);font-weight:600;font-size:15px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:10px 10px 12px}
+.vids a:hover{border-color:var(--teal)}.vids img{width:100%;border-radius:9px;display:block}
+.sec#video details{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-top:16px}
+.sec#video details video{width:100%;border-radius:10px;margin-top:10px}
+@media (max-width:900px){
+ .wrap{grid-template-columns:1fr;gap:0;padding:0 18px}.top>div{padding:0 18px}.marca small{display:none}
+ .side{display:none}
+ .marca{font-size:17px;white-space:nowrap;gap:9px}.marca svg{width:24px;height:24px}.volver span{display:none}
+ .menu-m{display:block;position:sticky;top:76px;z-index:15;background:var(--bg);border-bottom:1px solid var(--line);margin:0 -18px;padding:8px 18px}
+ .menu-m details{margin:0}.menu-m summary{font:600 14px "IBM Plex Mono",monospace;color:var(--ink);padding:6px 0;list-style:none}
+ .menu-m .lista{max-height:60vh;overflow:auto;padding:6px 0 10px}.menu-m .lista ol{list-style:none;margin:0;padding:0}.menu-m .lista a{display:block;padding:7px 4px;color:var(--ink);text-decoration:none}.menu-m .lista .nav-g{margin:12px 0 2px}.menu-m .lista a span{font:12px "IBM Plex Mono",monospace;color:var(--muted);margin-right:8px}.menu-m .lista a.sub{padding-left:28px;font-size:14px}
+ html{scroll-padding-top:140px}.hero{padding-top:30px}.sec{padding-top:44px}.card{padding:20px 18px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+<header class="top"><div><a class="marca" href="#"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h11a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6z"/><path d="M6 3v18M3 7h3M3 12h3M3 17h3M10 8h5M10 12h5"/></svg>Libreta de Clase <small>· Ayuda</small></a><a class="volver" href="./">← <span>Volver a la </span>Libreta</a></div></header>
+<div class="wrap">
+<aside class="side" aria-label="Contenido"><nav><p class="nav-g">Empezar</p><ol><li><a href="#video" data-sec="video"><span>01</span>Videos tutoriales</a></li></ol><p class="nav-g">La libreta</p><ol><li><a href="#clase" data-sec="clase"><span>02</span>Clase del día</a></li><li><a href="#resumen" data-sec="resumen"><span>03</span>Resumen del grupo</a></li><li><a href="#calificaciones" data-sec="calificaciones"><span>04</span>Calificaciones</a></li><li><a href="#desarrollo" data-sec="desarrollo"><span>05</span>Desarrollo</a></li><li><a href="#bibliografia" data-sec="bibliografia"><span>06</span>Bibliografía</a></li><li><a href="#config" data-sec="config"><span>07</span>Estudiantes y columnas</a></li></ol><p class="nav-g">Portafolio de ANEP</p><ol><li><a href="#anepvideo" data-sec="anepvideo"><span>08</span>Pasar datos con ANEP</a><a class="sub" href="#marcador">Instalar el marcador</a></li><li><a href="#traer" data-sec="traer"><span>09</span>Traer de ANEP</a></li><li><a href="#llevar" data-sec="llevar"><span>10</span>Llevar a ANEP</a></li><li><a href="#nombres" data-sec="nombres"><span>11</span>Cómo empareja los nombres</a></li></ol><p class="nav-g">Más</p><ol><li><a href="#privacidad" data-sec="privacidad"><span>12</span>Privacidad</a></li></ol></nav></aside>
+<main>
+<div class="menu-m"><details><summary>☰ Contenido</summary><div class="lista"><p class="nav-g">Empezar</p><ol><li><a href="#video" data-sec="video"><span>01</span>Videos tutoriales</a></li></ol><p class="nav-g">La libreta</p><ol><li><a href="#clase" data-sec="clase"><span>02</span>Clase del día</a></li><li><a href="#resumen" data-sec="resumen"><span>03</span>Resumen del grupo</a></li><li><a href="#calificaciones" data-sec="calificaciones"><span>04</span>Calificaciones</a></li><li><a href="#desarrollo" data-sec="desarrollo"><span>05</span>Desarrollo</a></li><li><a href="#bibliografia" data-sec="bibliografia"><span>06</span>Bibliografía</a></li><li><a href="#config" data-sec="config"><span>07</span>Estudiantes y columnas</a></li></ol><p class="nav-g">Portafolio de ANEP</p><ol><li><a href="#anepvideo" data-sec="anepvideo"><span>08</span>Pasar datos con ANEP</a><a class="sub" href="#marcador">Instalar el marcador</a></li><li><a href="#traer" data-sec="traer"><span>09</span>Traer de ANEP</a></li><li><a href="#llevar" data-sec="llevar"><span>10</span>Llevar a ANEP</a></li><li><a href="#nombres" data-sec="nombres"><span>11</span>Cómo empareja los nombres</a></li></ol><p class="nav-g">Más</p><ol><li><a href="#privacidad" data-sec="privacidad"><span>12</span>Privacidad</a></li></ol></div></details></div>
+<section class="hero"><p class="eyebrow">Ayuda · Libreta de Clase</p><h1>Todo lo que hace tu libreta, sección por sección.</h1>
+<p class="lead">La libreta registra la asistencia, las notas, la conducta y el tema de cada clase, y lo guarda en tu planilla de Google Sheets. Con un marcador del navegador, además, pasa datos con el Portafolio Docente de ANEP en los dos sentidos.</p>
+<ul class="tags"><li>Asistencia</li><li>Calificaciones</li><li>Desarrollo</li><li>Bibliografía APA 7</li><li>Google Sheets</li><li>Portafolio ANEP</li></ul></section>
+<section id="video" class="sec"><p class="eyebrow">01 · Videos tutoriales</p><h2>Videos tutoriales</h2><p class="lead">Un video corto con voz para cada parte de la libreta. Tocá uno para ir a su sección.</p><ul class="vids"><li><a href="#clase"><img src="tutoriales/1-clase.jpg" alt="" loading="lazy">1. Clase del día · 1:19</a></li><li><a href="#resumen"><img src="tutoriales/2-resumen.jpg" alt="" loading="lazy">2. Resumen del grupo · 1:01</a></li><li><a href="#calificaciones"><img src="tutoriales/3-calificaciones.jpg" alt="" loading="lazy">3. Calificaciones · 0:56</a></li><li><a href="#desarrollo"><img src="tutoriales/4-desarrollo.jpg" alt="" loading="lazy">4. Desarrollo · 0:52</a></li><li><a href="#bibliografia"><img src="tutoriales/5-bibliografia.jpg" alt="" loading="lazy">5. Bibliografía · 0:43</a></li><li><a href="#config"><img src="tutoriales/6-configuracion.jpg" alt="" loading="lazy">6. Estudiantes y columnas · 0:49</a></li><li><a href="#anepvideo"><img src="tutoriales/7-anep.jpg" alt="" loading="lazy">7. Pasar datos con ANEP · 0:57</a></li></ul>
 <details><summary><b>Recorrido general (video de noviembre, 2 minutos)</b></summary>
 <video controls preload="metadata" poster="tutorial-portada.jpg" style="width:100%;border-radius:10px;border:1px solid var(--line);background:#000">
   <source src="tutorial-libreta.mp4" type="video/mp4">
   Tu navegador no puede mostrar el video: <a href="tutorial-libreta.mp4">descargalo acá</a>.
 </video>
 <p class="muted" style="margin-top:6px">Recorre toda la libreta: armar el grupo, Google Sheets, la clase del día, la carga por voz, el resumen, el límite de faltas, los estilos, el juicio automático por nivel de avance, el desarrollo de las clases y el pase de datos con ANEP en los dos sentidos. <a href="tutorial-libreta.mp4" download>Descargar el video</a> · <a href="guion-narracion-tutorial.txt" download>guion de narración con tiempos</a>. Usa un grupo de ejemplo con nombres inventados.</p>
-<p class="nota">Este recorrido es de mediados de noviembre: no muestra Calificaciones, Bibliografía, las tarjetas del Desarrollo ni los colores por mes. Para eso están los videos de cada sección.</p></details>
-
-<h2 id="clase">Clase del día</h2>
-<figure class="tut"><video controls preload="none" poster="tutoriales/1-clase.jpg"><source src="tutoriales/1-clase.mp4" type="video/mp4">Tu navegador no puede mostrar el video: <a href="tutoriales/1-clase.mp4">descargalo acá</a>.</video>
-<figcaption>🎬 Video 1 de 7 · Clase del día (1:19, con voz) · <a href="tutoriales/1-clase.mp4" download>Descargar</a> · <a href="tutoriales/1-clase-guion.txt" download>Guion</a></figcaption></figure>
-<ul>
+<p class="nota">Este recorrido es de mediados de noviembre: no muestra Calificaciones, Bibliografía, las tarjetas del Desarrollo ni los colores por mes. Para eso están los videos de cada sección.</p></details></section>
+<section id="clase" class="sec"><p class="eyebrow">02 · Clase del día</p><h2>Clase del día</h2><figure class="tut"><video controls preload="none" poster="tutoriales/1-clase.jpg"><source src="tutoriales/1-clase.mp4" type="video/mp4">Tu navegador no puede mostrar el video: <a href="tutoriales/1-clase.mp4">descargalo acá</a>.</video>
+<figcaption>🎬 Video 1 de 7 · Clase del día (1:19, con voz) · <a href="tutoriales/1-clase.mp4" download>Descargar</a> · <a href="tutoriales/1-clase-guion.txt" download>Guion</a></figcaption></figure><div class="card"><ul>
 <li><b>Elegir la clase:</b> con el calendario, el botón <b>Hoy</b> o las flechas <b>‹ ›</b> (clase anterior y siguiente). Debajo están todas las clases registradas, <b>agrupadas por mes</b> y en varias filas; cada mes tiene su color y la clase abierta se ve resaltada.</li>
 <li><b>Crear la clase:</b> si la fecha no tiene registro, tocá <b>Crear clase del …</b>. Cada clase tiene su cantidad de horas (el grupo trae un valor por defecto).</li>
 <li><b>Marcar:</b> presente <code>P</code>, ausente <code>A</code>, tarde <code>T</code>, justificada <code>J</code> (<code>A2</code> o <code>J2</code>: faltó 2 horas); actividad ✓ ½ ✗; nota de 1 a 10 (verde si es 5 o más); conducta MB, B, R o M; y una observación.</li>
@@ -58,24 +88,17 @@ table{border-collapse:collapse;width:100%;font-size:.95rem}th,td{border:1px soli
 <li><b>Tema de la clase:</b> con negrita, listas y enlaces. El botón 🎤 dicta el texto; <b>🎤 Cargar por voz</b> marca la planilla diciendo el nombre y lo que hay que poner.</li>
 <li><b>Columnas de un solo día:</b> abajo de la tabla, <b>+ Escrito</b>, <b>+ Oral</b> u otra con el nombre que quieras.</li>
 <li>Tocar un nombre abre la <b>ficha del estudiante</b>, con todo su historial (se cierra con <code>Esc</code>).</li>
-</ul>
-
-<h2 id="resumen">Resumen del grupo</h2>
-<figure class="tut"><video controls preload="none" poster="tutoriales/2-resumen.jpg"><source src="tutoriales/2-resumen.mp4" type="video/mp4">Tu navegador no puede mostrar el video: <a href="tutoriales/2-resumen.mp4">descargalo acá</a>.</video>
-<figcaption>🎬 Video 2 de 7 · Resumen del grupo (1:01, con voz) · <a href="tutoriales/2-resumen.mp4" download>Descargar</a> · <a href="tutoriales/2-resumen-guion.txt" download>Guion</a></figcaption></figure>
-<ul>
+</ul></div></section>
+<section id="resumen" class="sec"><p class="eyebrow">03 · Resumen del grupo</p><h2>Resumen del grupo</h2><figure class="tut"><video controls preload="none" poster="tutoriales/2-resumen.jpg"><source src="tutoriales/2-resumen.mp4" type="video/mp4">Tu navegador no puede mostrar el video: <a href="tutoriales/2-resumen.mp4">descargalo acá</a>.</video>
+<figcaption>🎬 Video 2 de 7 · Resumen del grupo (1:01, con voz) · <a href="tutoriales/2-resumen.mp4" download>Descargar</a> · <a href="tutoriales/2-resumen-guion.txt" download>Guion</a></figcaption></figure><div class="card"><ul>
 <li><b>Datos clave arriba:</b> asistencia media, estudiantes con alerta de faltas, promedio del grupo y cuántos tienen 5 o más.</li>
 <li><b>Buscar, filtrar y ordenar:</b> por nombre, «Con alerta de faltas», «Promedio bajo», o de más a menos faltas, asistencia o promedio.</li>
 <li><b>Tres vistas:</b> <b>Resumen</b> (asistencia, faltas fictas y promedio), <b>Con detalle</b> (injustificadas, justificadas, tardes, entregas y conducta) y <b>Día por día</b> (una columna por fecha; tocar la fecha abre esa clase).</li>
 <li><b>Faltas fictas</b> = horas injustificadas + justificadas ÷ 2 + tardes ÷ 2. La barra se pone ámbar cerca del límite y roja al pasarlo; el límite (porcentaje y horas) se ajusta en <b>Horas y límite de faltas fictas</b>. <b>¿Cómo se calcula?</b> lo explica en la misma pantalla.</li>
 <li><b>Botones:</b> en el recuadro <b>ANEP</b>, <b>Traer</b> y <b>Migrar</b> (ver más abajo); en <b>Archivo</b>, <b>Imprimir</b> y <b>Excel</b>.</li>
-</ul>
-
-<h2 id="calificaciones">Calificaciones</h2>
-<figure class="tut"><video controls preload="none" poster="tutoriales/3-calificaciones.jpg"><source src="tutoriales/3-calificaciones.mp4" type="video/mp4">Tu navegador no puede mostrar el video: <a href="tutoriales/3-calificaciones.mp4">descargalo acá</a>.</video>
-<figcaption>🎬 Video 3 de 7 · Calificaciones (0:56, con voz) · <a href="tutoriales/3-calificaciones.mp4" download>Descargar</a> · <a href="tutoriales/3-calificaciones-guion.txt" download>Guion</a></figcaption></figure>
-<p>Las notas son las mismas que cargás en «Clase del día»: acá se ven y se editan todas juntas. Tiene tres vistas:</p>
-<h3>Notas</h3>
+</ul></div></section>
+<section id="calificaciones" class="sec"><p class="eyebrow">04 · Calificaciones</p><h2>Calificaciones</h2><p class="lead">Las notas son las mismas que cargás en «Clase del día»: acá se ven y se editan todas juntas. Tiene tres vistas:</p><figure class="tut"><video controls preload="none" poster="tutoriales/3-calificaciones.jpg"><source src="tutoriales/3-calificaciones.mp4" type="video/mp4">Tu navegador no puede mostrar el video: <a href="tutoriales/3-calificaciones.mp4">descargalo acá</a>.</video>
+<figcaption>🎬 Video 3 de 7 · Calificaciones (0:56, con voz) · <a href="tutoriales/3-calificaciones.mp4" download>Descargar</a> · <a href="tutoriales/3-calificaciones-guion.txt" download>Guion</a></figcaption></figure><div class="card"><h3>Notas</h3>
 <ul>
 <li>Elegí el período: <b>Todo el año</b>, <b>Mar-Abr</b>, <b>May-Jun-Jul</b>, <b>Ago-Set</b> u <b>Oct-Nov</b> (diciembre cuenta en Oct-Nov). Aparece cada evaluación como una columna, con su fecha (del color del mes) y su nombre.</li>
 <li>Escribí la nota en el casillero: se guarda en esa clase. <b>Enter</b> baja al estudiante siguiente; un valor fuera de 1 a 10 queda en rojo y no se guarda.</li>
@@ -93,44 +116,31 @@ table{border-collapse:collapse;width:100%;font-size:.95rem}th,td{border:1px soli
 <li>En <b>Qué cerrás</b> elegí un bimestre o la <b>Nota final del año</b>. La tabla muestra promedio, calificación, nivel de avance y juicio.</li>
 <li>El juicio se escribe solo según el nivel de avance (en gris mientras sea automático). Si lo cambiás, queda tu texto, guardado aparte para cada período; <b>↺ Automático</b> lo devuelve al del nivel.</li>
 <li><b>Copiar el cierre … para ANEP</b> arma el paquete; después abrís <b>Cerrar promedios</b> en ANEP, desplegás la columna de ese período y tocás el marcador.</li>
-</ul>
-
-<h2 id="desarrollo">Desarrollo</h2>
-<figure class="tut"><video controls preload="none" poster="tutoriales/4-desarrollo.jpg"><source src="tutoriales/4-desarrollo.mp4" type="video/mp4">Tu navegador no puede mostrar el video: <a href="tutoriales/4-desarrollo.mp4">descargalo acá</a>.</video>
-<figcaption>🎬 Video 4 de 7 · Desarrollo (0:52, con voz) · <a href="tutoriales/4-desarrollo.mp4" download>Descargar</a> · <a href="tutoriales/4-desarrollo-guion.txt" download>Guion</a></figcaption></figure>
-<ul>
+</ul></div></section>
+<section id="desarrollo" class="sec"><p class="eyebrow">05 · Desarrollo</p><h2>Desarrollo</h2><figure class="tut"><video controls preload="none" poster="tutoriales/4-desarrollo.jpg"><source src="tutoriales/4-desarrollo.mp4" type="video/mp4">Tu navegador no puede mostrar el video: <a href="tutoriales/4-desarrollo.mp4">descargalo acá</a>.</video>
+<figcaption>🎬 Video 4 de 7 · Desarrollo (0:52, con voz) · <a href="tutoriales/4-desarrollo.mp4" download>Descargar</a> · <a href="tutoriales/4-desarrollo-guion.txt" download>Guion</a></figcaption></figure><div class="card"><ul>
 <li>Todas las clases en <b>tarjetas, una debajo de otra</b> y en orden, con la fecha (del color del mes), las horas y el tema. <b>Abrir la clase</b> lleva a «Clase del día».</li>
 <li><b>Agregar imagen</b> suma fotos o capturas a una clase (una o varias a la vez). Se achican solas; tocar una la abre en grande y la ✕ la quita.</li>
 <li class="nota" style="list-style:none;margin-left:-20px">Las imágenes se guardan <b>solo en este navegador</b>: no se suben a Google Sheets (una celda no admite archivos de ese tamaño), así que no aparecen en otra computadora ni si borrás los datos del navegador. Los temas sí van a la planilla.</li>
 <li><b>Traer de ANEP</b> trae el desarrollo del Portafolio en un rango de fechas (ver <a href="#traer">más abajo</a>).</li>
 <li><b>Imprimir</b> saca todas las tarjetas con sus imágenes.</li>
-</ul>
-
-<h2 id="bibliografia">Bibliografía</h2>
-<figure class="tut"><video controls preload="none" poster="tutoriales/5-bibliografia.jpg"><source src="tutoriales/5-bibliografia.mp4" type="video/mp4">Tu navegador no puede mostrar el video: <a href="tutoriales/5-bibliografia.mp4">descargalo acá</a>.</video>
-<figcaption>🎬 Video 5 de 7 · Bibliografía (0:43, con voz) · <a href="tutoriales/5-bibliografia.mp4" download>Descargar</a> · <a href="tutoriales/5-bibliografia-guion.txt" download>Guion</a></figcaption></figure>
-<ul>
+</ul></div></section>
+<section id="bibliografia" class="sec"><p class="eyebrow">06 · Bibliografía</p><h2>Bibliografía</h2><figure class="tut"><video controls preload="none" poster="tutoriales/5-bibliografia.jpg"><source src="tutoriales/5-bibliografia.mp4" type="video/mp4">Tu navegador no puede mostrar el video: <a href="tutoriales/5-bibliografia.mp4">descargalo acá</a>.</video>
+<figcaption>🎬 Video 5 de 7 · Bibliografía (0:43, con voz) · <a href="tutoriales/5-bibliografia.mp4" download>Descargar</a> · <a href="tutoriales/5-bibliografia-guion.txt" download>Guion</a></figcaption></figure><div class="card"><ul>
 <li>Cada grupo tiene dos listas: <b>Documentación del curso</b> (programa, planificación, normativa, circulares, rúbricas, material de clase) y <b>Bibliografía</b> (libros, capítulos, artículos, sitios web, videos, documentos oficiales, software).</li>
 <li><b>Agregar</b> pide tipo, título, autor, año, editorial o sitio, un enlace (sirve uno de Google Drive) y para qué se usa. Los archivos no se suben: guardalos en Drive y pegá el enlace.</li>
 <li>Cada referencia se arma en <b>APA 7</b>: sin autor va primero el título; sin año queda «(s.f.)». <b>Copiar APA</b> copia una y <b>Copiar toda en APA 7</b>, la lista ordenada; al pegar en Word o Google Docs se mantienen las cursivas.</li>
 <li><b>Traer de</b> copia lo cargado en otro grupo (salta lo repetido). Se guarda en el grupo, en Google Sheets; si el grupo se acerca al límite de su celda (unos 49.000 caracteres), la pestaña avisa.</li>
-</ul>
-
-<h2 id="config">Estudiantes y columnas</h2>
-<figure class="tut"><video controls preload="none" poster="tutoriales/6-configuracion.jpg"><source src="tutoriales/6-configuracion.mp4" type="video/mp4">Tu navegador no puede mostrar el video: <a href="tutoriales/6-configuracion.mp4">descargalo acá</a>.</video>
-<figcaption>🎬 Video 6 de 7 · Estudiantes y columnas (0:49, con voz) · <a href="tutoriales/6-configuracion.mp4" download>Descargar</a> · <a href="tutoriales/6-configuracion-guion.txt" download>Guion</a></figcaption></figure>
-<ul>
+</ul></div></section>
+<section id="config" class="sec"><p class="eyebrow">07 · Estudiantes y columnas</p><h2>Estudiantes y columnas</h2><figure class="tut"><video controls preload="none" poster="tutoriales/6-configuracion.jpg"><source src="tutoriales/6-configuracion.mp4" type="video/mp4">Tu navegador no puede mostrar el video: <a href="tutoriales/6-configuracion.mp4">descargalo acá</a>.</video>
+<figcaption>🎬 Video 6 de 7 · Estudiantes y columnas (0:49, con voz) · <a href="tutoriales/6-configuracion.mp4" download>Descargar</a> · <a href="tutoriales/6-configuracion-guion.txt" download>Guion</a></figcaption></figure><div class="card"><ul>
 <li><b>Grupo</b>, <b>Estudiantes</b> (de a uno, pegando una lista o desde Excel) y <b>Columnas de la planilla</b>.</li>
 <li><b>Ponderación de notas:</b> cuánto pesa cada tipo de evaluación en el promedio.</li>
 <li><b>Google Sheets:</b> <b>Conectar</b> la planilla donde se guarda todo. <b>Respaldo:</b> <b>Exportar respaldo</b> y <b>Restaurar desde respaldo</b>.</li>
 <li>Arriba a la derecha se elige el estilo: claro, oscuro o cuaderno.</li>
-</ul>
-
-<h2 id="anepvideo">Pasar datos con ANEP</h2>
-<figure class="tut"><video controls preload="none" poster="tutoriales/7-anep.jpg"><source src="tutoriales/7-anep.mp4" type="video/mp4">Tu navegador no puede mostrar el video: <a href="tutoriales/7-anep.mp4">descargalo acá</a>.</video>
-<figcaption>🎬 Video 7 de 7 · Pasar datos con ANEP (0:57, con voz) · <a href="tutoriales/7-anep.mp4" download>Descargar</a> · <a href="tutoriales/7-anep-guion.txt" download>Guion</a></figcaption></figure>
-
-<h3 id="marcador">Instalar el marcador (una sola vez)</h3>
+</ul></div></section>
+<section id="anepvideo" class="sec"><p class="eyebrow">08 · Pasar datos con ANEP</p><h2>Pasar datos con ANEP</h2><figure class="tut"><video controls preload="none" poster="tutoriales/7-anep.jpg"><source src="tutoriales/7-anep.mp4" type="video/mp4">Tu navegador no puede mostrar el video: <a href="tutoriales/7-anep.mp4">descargalo acá</a>.</video>
+<figcaption>🎬 Video 7 de 7 · Pasar datos con ANEP (0:57, con voz) · <a href="tutoriales/7-anep.mp4" download>Descargar</a> · <a href="tutoriales/7-anep-guion.txt" download>Guion</a></figcaption></figure><div class="card"><h3 id="marcador">Instalar el marcador (una sola vez)</h3>
 <p>Mostrá la barra de marcadores (<code>Ctrl+Shift+B</code>) y <b>arrastrá este botón hasta la barra</b>:</p>
 <p><a class="bm" href="__MARCADOR__" onclick="alert('No se hace clic acá: arrastrá el botón hasta la barra de marcadores.');return false">📒 Migrar desde la Libreta</a></p>
 <small>Funciona en Chrome, Edge y Firefox, en la computadora. Desde esta versión <b>se actualiza solo</b>: cada vez que lo tocás usa la última versión publicada. Si tenías uno anterior, borralo de la barra y arrastrá este (es la última vez).</small>
@@ -140,19 +150,14 @@ table{border-collapse:collapse;width:100%;font-size:.95rem}th,td{border:1px soli
 <li>Hacé clic derecho en la barra de marcadores → <b>Agregar página…</b></li>
 <li>En <b>Nombre</b> escribí <code>📒 Migrar desde la Libreta</code>; en <b>URL</b> pegá el código (<code>Ctrl+V</code>) y tocá <b>Guardar</b>.</li>
 </ol></details>
-<p class="nota"><b>Importante:</b> el marcador se toca <b>estando en una pantalla de ANEP</b> (Pasaje de Lista, Evaluación grupal, Evaluación individual o Cerrar promedios), no en la Libreta.</p>
-
-<h2 id="traer">ANEP: traer faltas y desarrollo a la Libreta</h2>
-<p>En la Libreta se empieza desde <b>Resumen del grupo → ANEP → Traer</b> (pestaña <b>Traer de ANEP</b>) o desde <b>Desarrollo → Traer de ANEP</b>; ahí están los pasos y un enlace a cada pantalla.</p>
-<ol>
+<p class="nota"><b>Importante:</b> el marcador se toca <b>estando en una pantalla de ANEP</b> (Pasaje de Lista, Evaluación grupal, Evaluación individual o Cerrar promedios), no en la Libreta.</p></div></section>
+<section id="traer" class="sec"><p class="eyebrow">09 · Traer de ANEP</p><h2>Traer faltas y desarrollo a la Libreta</h2><p class="lead">En la Libreta se empieza desde <b>Resumen del grupo → ANEP → Traer</b> (pestaña <b>Traer de ANEP</b>) o desde <b>Desarrollo → Traer de ANEP</b>; ahí están los pasos y un enlace a cada pantalla.</p><div class="card"><ol>
 <li>En el Portafolio abrí <b>«Pasaje de Lista»</b> (faltas de cada día) o <b>Calificaciones → Cerrar promedios</b> (total de faltas fictas), o la pestaña <b>Desarrollo</b> (los temas de las clases).</li>
 <li>Tocá el marcador. En la parte <b>«⬇ De esta pantalla a la Libreta»</b> elegí desde qué fecha y qué días, y tocá <b>Leer faltas</b> (en Cerrar promedios: <b>Leer el total de faltas</b>; en Desarrollo: elegí desde y hasta qué fecha y tocá <b>Leer el desarrollo</b>).</li>
 <li>Tocá <b>Abrir en la Libreta</b>. La libreta se abre con la vista previa: revisá las fechas y apretá <b>Traer</b>. El desarrollo se revisa en la pestaña <b>Desarrollo</b> de la Libreta: completa los temas vacíos, crea las clases que falten y no toca los temas que ya escribiste distinto, salvo que lo marques.</li>
 </ol>
-<p class="muted">Solo lee: no cambia nada en ANEP. Lee las faltas que ya están guardadas en el registro de UTU y el desarrollo ya guardado en el Portafolio.</p>
-
-<h2 id="llevar">ANEP: llevar datos al Portafolio</h2>
-<h3>1. Copiar en la Libreta</h3>
+<p class="muted">Solo lee: no cambia nada en ANEP. Lee las faltas que ya están guardadas en el registro de UTU y el desarrollo ya guardado en el Portafolio.</p></div></section>
+<section id="llevar" class="sec"><p class="eyebrow">10 · Llevar a ANEP</p><h2>Llevar datos al Portafolio</h2><div class="card"><h3>1. Copiar en la Libreta</h3>
 <p>En <b>Resumen del grupo</b>, en el recuadro <b>ANEP</b>, tocá <b>Migrar</b>: se abre el panel <b>ANEP · Portafolio Docente</b> en la pestaña <b>Llevar a ANEP</b>, con una tarjeta numerada por cada cosa que podés pasar. En <b>Ajustes de conexión</b> se pega el link del grupo en el Portafolio, para abrir cada pantalla desde ahí. Cada botón copia un paquete distinto:</p>
 <table>
 <tr><th>En la Libreta</th><th>Qué lleva</th><th>Dónde se pega</th></tr>
@@ -169,19 +174,15 @@ table{border-collapse:collapse;width:100%;font-size:.95rem}th,td{border:1px soli
 <li>Tocá <b>Completar</b>. Lo que puso queda en <span style="outline:3px solid #2f9e5b;padding:0 4px">verde</span>; lo que ya tenía otro valor y no tocó, en <span style="outline:3px solid #c2410c;padding:0 4px">naranja</span>; los casilleros de nota que quedaron vacíos, en <span style="outline:3px solid #e0a100;padding:0 4px">amarillo</span>.</li>
 <li>Revisá los avisos (nombres que no encontró o dudosos) y apretá <b>Guardar</b> en la pantalla.</li>
 </ol>
-<p class="nota">El marcador <b>nunca aprieta «Guardar»</b>: lo oficial lo confirmás vos. <b>Deshacer</b> vuelve los casilleros a como estaban. La primera vez que cargues asistencia, después de guardar volvé a abrir esa fecha y verificá que las horas quedaron.</p>
-
-<h2 id="nombres">Cómo empareja los nombres</h2>
-<ul>
+<p class="nota">El marcador <b>nunca aprieta «Guardar»</b>: lo oficial lo confirmás vos. <b>Deshacer</b> vuelve los casilleros a como estaban. La primera vez que cargues asistencia, después de guardar volvé a abrir esa fecha y verificá que las horas quedaron.</p></div></section>
+<section id="nombres" class="sec"><p class="eyebrow">11 · Cómo empareja los nombres</p><h2>Cómo empareja los nombres</h2><div class="card"><ul>
 <li>No importan mayúsculas, tildes ni el orden: «Ana Pérez» encuentra a «PÉREZ GÓMEZ, ANA MARÍA».</li>
 <li>Si un nombre coincide con dos estudiantes, no lo completa y lo avisa.</li>
 <li>No cambia lo que ya esté escrito, salvo que marques <b>Reemplazar lo que ya esté escrito</b>.</li>
 <li>Las llegadas tarde no se migran: el registro de UTU solo lleva horas de falta.</li>
-</ul>
-
-<h2 id="privacidad">Privacidad</h2>
-<p>Todo pasa dentro del navegador: el marcador no envía datos a ningún lado y no guarda nada. No es una herramienta oficial de ANEP ni de UTU; si alguna de esas pantallas cambia, puede dejar de encontrar los casilleros.</p>
-</main>
+</ul></div></section>
+<section id="privacidad" class="sec"><p class="eyebrow">12 · Privacidad</p><h2>Privacidad</h2><p class="lead">Todo pasa dentro del navegador: el marcador no envía datos a ningún lado y no guarda nada. No es una herramienta oficial de ANEP ni de UTU; si alguna de esas pantallas cambia, puede dejar de encontrar los casilleros.</p></section>
+</main></div>
 <script>
 document.getElementById("copiarBm").addEventListener("click", function () {
   var code = document.querySelector("a.bm").getAttribute("href"), out = document.getElementById("copiadoBm");
@@ -189,4 +190,18 @@ document.getElementById("copiarBm").addEventListener("click", function () {
   var aMano = function () { var t = document.createElement("textarea"); t.value = code; document.body.appendChild(t); t.select(); var r = false; try { r = document.execCommand("copy"); } catch (e) {} t.remove(); out.textContent = r ? "✓ Copiado" : "No se pudo copiar: hacé clic derecho en el botón azul de arriba → «Copiar dirección del enlace»."; };
   if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(code).then(ok, aMano); else aMano();
 });
+</script>
+<script>
+(() => { // menú: marca la sección en la que estás leyendo y cierra el menú del celular al elegir
+  const links = [...document.querySelectorAll('.side a[data-sec]')], secs = [...document.querySelectorAll('section.sec')];
+  const marcar = id => links.forEach(a => a.classList.toggle('on', a.dataset.sec === id));
+  let pend = false, fijo = 0;
+  links.forEach(a => a.addEventListener('click', () => { marcar(a.dataset.sec); fijo = Date.now() + 1200; }));
+  const calc = () => { pend = false; if (Date.now() < fijo) return; const lim = 120; let act = null;
+    for (const s of secs) if (s.getBoundingClientRect().top <= lim) act = s.id;
+    if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) act = secs[secs.length - 1].id;
+    marcar(act); };
+  addEventListener('scroll', () => { if (!pend) { pend = true; requestAnimationFrame(calc); } }, { passive: true }); calc();
+  document.querySelectorAll('.menu-m a').forEach(a => a.addEventListener('click', () => a.closest('details').open = false));
+})();
 </script></body></html>
